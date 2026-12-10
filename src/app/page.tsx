@@ -3,20 +3,18 @@ import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MorphCopy } from "@/components/CopyButton";
 import { CardFoot } from "@/components/CardFoot";
-import { HoldToConfirm } from "@/components/HoldToConfirm";
-import { OdometerPricing, OtpInput, ToggleTiles } from "@/components/Demos";
-import { FeedbackMini, FileTreeMini, InviteMini, UsageMini } from "@/components/Previews";
+import { ComponentFrame } from "@/components/ComponentFrame";
 import { ArrowRight, ClaudeMark, CursorMark, Github, Tick } from "@/components/Icons";
 import { LINKS } from "@/lib/links";
-import { COMPONENT_COUNT } from "@/lib/catalog";
+import { COMPONENT_COUNT, bySlug } from "@/lib/catalog";
 import { GithubStars } from "@/components/GithubStars";
 
-const NEW_CARDS = [
-  { name: "Invite modal", cat: "Overlays", stars: 412, Preview: InviteMini },
-  { name: "Plan usage meter", cat: "Data", stars: 688, Preview: UsageMini },
-  { name: "Feedback widget", cat: "Feedback", stars: 903, Preview: FeedbackMini },
-  { name: "File tree", cat: "Navigation", stars: 357, Preview: FileTreeMini },
-];
+const NEW_CARDS = ["invite-teammates-modal", "plan-usage-meter", "feedback-widget", "file-tree"];
+
+const Live = ({ slug, className = "" }: { slug: string; className?: string }) => {
+  const c = bySlug(slug)!;
+  return <ComponentFrame entry={c} className={className} />;
+};
 
 export default function Landing() {
   return (
@@ -41,25 +39,20 @@ export default function Landing() {
 
         <section className="relative z-[1] grid grid-cols-1 items-start gap-7 px-4 pb-24 pt-2 md:grid-cols-3 md:gap-x-8 md:px-12 lg:px-24">
           <div className="qc qin md:col-span-2 md:-rotate-[1.2deg]">
-            <div className="qs"><ToggleTiles /></div>
-            <CardFoot name="Toggles with personality" meta="Inputs" stars={1109} slug="toggles" />
+            <Live slug="toggles-with-personality" className="h-[300px] md:h-[340px]" />
+            <CardFoot slug="toggles-with-personality" />
           </div>
           <div className="qc qin md:translate-y-[18px] md:rotate-[1.6deg]">
-            <div className="qs">
-              <div className="flex flex-col items-center gap-4">
-                <HoldToConfirm />
-                <div className="text-[13px] text-text-3">Removes acme-web and its 214 deployments</div>
-              </div>
-            </div>
-            <CardFoot name="Hold to confirm" meta="Buttons" stars={2184} slug="hold-to-confirm" />
+            <Live slug="hold-to-confirm-button" className="h-[300px] md:h-[340px]" />
+            <CardFoot slug="hold-to-confirm-button" />
           </div>
           <div className="qc qin md:translate-y-2 md:rotate-1">
-            <div className="qs"><OdometerPricing /></div>
-            <CardFoot name="Odometer pricing toggle" meta="Data" stars={1276} slug="odometer-pricing" />
+            <Live slug="odometer-pricing-toggle" className="h-[300px]" />
+            <CardFoot slug="odometer-pricing-toggle" />
           </div>
           <div className="qc qin md:col-span-2 md:translate-y-5 md:-rotate-[.8deg]">
-            <div className="qs"><OtpInput /></div>
-            <CardFoot name="OTP code input" meta="Inputs" stars={1430} slug="otp-input" />
+            <Live slug="otp-code-input" className="h-[300px]" />
+            <CardFoot slug="otp-code-input" />
           </div>
         </section>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[260px] bg-gradient-to-b from-white/0 via-white/80 to-white" />
@@ -100,12 +93,12 @@ export default function Landing() {
               <div className="px-3.5 text-[#8a8a8a]">Delete project</div>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-6 border-t border-border px-6 py-5 md:px-8">
-            <div className="flex-1">
+          <div className="border-t border-border">
+            <div className="px-6 pt-5 md:px-8">
               <div className="text-[15px] font-medium">Danger zone</div>
               <div className="mt-0.5 text-[14px] text-text-3">localhost:3000/settings · added in 18s</div>
             </div>
-            <HoldToConfirm compact width={200} height={44} />
+            <Live slug="hold-to-confirm-button" className="h-[240px]" />
           </div>
         </div>
       </section>
@@ -114,23 +107,25 @@ export default function Landing() {
         <div className="flex items-end justify-between gap-4">
           <div>
             <h2 className="disp text-[32px] font-medium leading-[1.1]">New this week</h2>
-            <p className="mt-2 text-[16px] text-text-2">Four components shipped since Monday</p>
+            <p className="mt-2 text-[16px] text-text-2">Four of the latest additions</p>
           </div>
           <Link href="/components" className="flex items-center gap-1.5 whitespace-nowrap text-[15px] text-text no-underline">
             See all {COMPONENT_COUNT} <ArrowRight />
           </Link>
         </div>
         <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {NEW_CARDS.map(({ name, cat, stars, Preview }) => (
-            <Link key={name} href="/components" className="mc">
-              <div className="mp"><Preview /></div>
-              <div className="mf">
-                <b>{name}</b>
-                <span className="c">{cat}</span>
-                <span className="ib"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12.7972 2.90494C13.2554 3.57043 13.9479 4.70769 14.6514 6.04507C15.1942 7.07701 15.4657 7.59298 15.8551 7.86959C16.2444 8.14621 16.812 8.2313 17.9472 8.40149C19.5204 8.63736 20.6806 8.89214 21.3467 9.05516C21.735 9.15017 21.9976 9.50036 21.9976 9.9001C21.9976 10.1262 21.9127 10.344 21.7606 10.5113C21.0637 11.2777 20.3487 12.0836 19.4701 12.961C18.605 13.8249 18.1724 14.2569 18.0253 14.7261C17.8781 15.1954 17.9834 15.7792 18.1939 16.9469C18.3735 17.9433 18.5569 19.1306 18.6921 20.4219C18.7528 21.0024 18.2921 21.5 17.7085 21.5C17.6522 21.5 17.5967 21.4962 17.542 21.4824C17.0502 21.3578 15.919 20.7845 14.1246 19.7243C13.0722 19.1025 12.5461 18.7917 11.9993 18.7917C11.4526 18.7917 10.9265 19.1026 9.87427 19.7244C8.08025 20.7845 6.94977 21.3578 6.45797 21.4824C6.40334 21.4962 6.34784 21.5 6.29148 21.5C5.70788 21.5 5.24716 21.0024 5.30793 20.4219C5.44314 19.1306 5.6265 17.9433 5.80612 16.9469C6.01661 15.7792 6.12186 15.1954 5.97471 14.7261C5.82756 14.2569 5.395 13.8249 4.52987 12.961C3.65132 12.0836 2.93633 11.2777 2.23944 10.5113C2.08729 10.344 2.00244 10.1262 2.00244 9.9001C2.00244 9.50036 2.265 9.15017 2.65328 9.05516C3.31945 8.89214 4.4796 8.63736 6.05284 8.40149C7.18801 8.2313 7.75559 8.14621 8.14498 7.86958C8.53437 7.59295 8.80577 7.07698 9.34859 6.04505C10.0521 4.70768 10.7445 3.57044 11.2026 2.90495C11.3825 2.64364 11.6827 2.5 11.9999 2.5C12.3171 2.5 12.6173 2.64364 12.7972 2.90494Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" /></svg>{stars}</span>
+          {NEW_CARDS.map((slug) => {
+            const c = bySlug(slug)!;
+            return (
+              <div key={slug} className="mc">
+                <Live slug={slug} className="mp !p-0 h-[240px]" />
+                <div className="mf">
+                  <Link href={`/components/${slug}`} className="font-medium text-text no-underline hover:underline">{c.name}</Link>
+                  <span className="c">{c.category}</span>
+                </div>
               </div>
-            </Link>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -142,7 +137,7 @@ export default function Landing() {
         }}
       >
         <h2 className="disp max-w-[720px] text-balance text-[34px] font-medium leading-[1.05] md:text-[48px]">Start with one component. Keep the ones you like.</h2>
-        <p className="mt-3.5 text-[18px] text-white/90">Free, with no account needed to copy. Sign in only to keep your stars and favourites.</p>
+        <p className="mt-3.5 text-[18px] text-white/90">Free, and no account needed to copy. Sign in only to save the ones you like.</p>
         <div className="mt-7 flex flex-wrap justify-center gap-2.5">
           <Link href="/components" className="gb">Browse components</Link>
           <a className="sb !bg-white" href={LINKS.github} target="_blank" rel="noreferrer" title="Star Kinetic on GitHub">

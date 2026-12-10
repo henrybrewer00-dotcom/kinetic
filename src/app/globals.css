@@ -361,3 +361,25 @@ button { font-family: inherit; }
 .acc-in:hover { background: #ebebeb; }
 .em-f input { width: 320px; max-width: 100%; height: 40px; border-radius: 12px; border: 1px solid var(--border-strong); padding: 0 14px; font-size: 14px; outline: none; }
 .em-f input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+
+/* Library: components folder */
+.lib-root { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; font: 500 13px/1 var(--font-mono, ui-monospace, monospace); color: var(--color-text-2, #5c5c5c); }
+.lib-root .n, .lib-folder .n { margin-left: auto; font: 400 12px/1 Inter, sans-serif; color: #9a9a9a; }
+.lib-group { margin-top: 2px; }
+.lib-folder { display: flex; width: 100%; align-items: center; gap: 8px; height: 32px; padding: 0 8px 0 16px; border-radius: 8px; font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #141414; text-align: left; cursor: pointer; background: none; border: 0; }
+.lib-folder:hover { background: #f4f4f4; }
+.lib-folder.static { cursor: default; }
+.lib-folder.static:hover { background: none; }
+.lib-files { display: flex; flex-direction: column; padding: 2px 0 6px 26px; border-left: 1px solid #ececec; margin-left: 23px; }
+.lib-file { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; border-radius: 8px; font-size: 13.5px; color: #5c5c5c; text-decoration: none; }
+.lib-file svg { flex: none; color: #a3a3a3; }
+.lib-file:hover { background: #f4f4f4; color: #141414; }
+.lib-file.on { background: #eaf1ff; color: #0f5fe8; font-weight: 500; }
+.lib-file.on svg { color: #1a6dff; }
+.lib-signin { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: 12px; background: #f4f4f4; color: #141414; font-size: 14px; font-weight: 500; text-decoration: none; }
+.lib-signin:hover { background: #ececec; }
+.lib-btn { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #ebebeb; background: #fff; color: #141414; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; }
+.lib-btn:hover { background: #f7f7f7; }
+.lib-btn.on { color: #d63a2f; }
+.lib-stage { background: #f7f7f8; background-image: radial-gradient(#e4e4e7 1px, transparent 1px); background-size: 18px 18px; }
+.lib-stage iframe { border-radius: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 28px -12px rgba(0,0,0,.18); transform-origin: center; }
