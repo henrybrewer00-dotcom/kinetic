@@ -6,10 +6,10 @@ import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CopyButton } from "@/components/CopyButton";
 import { Code } from "@/components/Code";
-import { HoldToConfirm } from "@/components/HoldToConfirm";
 import { Github, Search } from "@/components/Icons";
 import { LINKS } from "@/lib/links";
-import { COMPONENT_COUNT, CATEGORIES, countIn } from "@/lib/catalog";
+import { CATALOG, COMPONENT_COUNT, CATEGORIES, countIn, bySlug } from "@/lib/catalog";
+import { ComponentFrame } from "@/components/ComponentFrame";
 
 type Doc = "intro" | "install" | "theming" | "a11y";
 
@@ -86,7 +86,7 @@ export default function DocsPage() {
           {navItem("a11y", "Accessibility")}
           <div className="dn-h mt-7">Components</div>
           {CATS.map(([c, n]) => (
-            <Link key={c} className="dn" href={`/components?cat=${c}`}>{c}<span className="n">{n}</span></Link>
+            <Link key={c} className="dn" href={`/components/${CATALOG.find((x) => x.category === c)?.slug ?? ""}`}>{c}<span className="n">{n}</span></Link>
           ))}
         </aside>
 
@@ -104,7 +104,7 @@ export default function DocsPage() {
               <div className="st-n" id="sec-use"><i>3</i><h2>Use it</h2></div>
               <p>Import it like any of your own components. Try the one below, it’s the real thing.</p>
               <div className="mt-[18px] overflow-hidden rounded-[20px] border border-border">
-                <div className="m-1.5 flex h-[200px] items-center justify-center rounded-[15px] bg-[#eef4ff]"><HoldToConfirm /></div>
+                <ComponentFrame entry={bySlug("hold-to-confirm-button")!} className="m-1.5 h-[260px] rounded-[15px]" />
                 <div className="flex items-start justify-between gap-2 overflow-x-auto border-t border-border py-4 pl-5 pr-2.5">
                   <Code src={'import { HoldToConfirm } from "@/components/ui/hold-to-confirm"\n\n<HoldToConfirm duration={1400} onConfirm={deleteProject}>\n  Hold to delete\n</HoldToConfirm>'} />
                   <CopyButton text={'import { HoldToConfirm } from "@/components/ui/hold-to-confirm"\n\n<HoldToConfirm duration={1400} onConfirm={deleteProject}>\n  Hold to delete\n</HoldToConfirm>'} />
