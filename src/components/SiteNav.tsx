@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Github, Logo } from "./Icons";
 import { useSession } from "./SessionProvider";
-import { LINKS, STARS } from "@/lib/links";
+import { LINKS } from "@/lib/links";
+import { formatStars, useStars } from "./useStars";
 
 const NAV = [
   { href: "/components", label: "Components" },
@@ -17,6 +18,7 @@ const NAV = [
 export function SiteNav({ minimal = false, className = "" }: { minimal?: boolean; className?: string }) {
   const path = usePathname();
   const { user } = useSession();
+  const stars = useStars();
   return (
     <nav className={`flex h-[72px] items-center gap-1 px-4 text-white sm:gap-2 md:px-10 ${className}`}>
       <Link href="/" className="mr-2 flex items-center gap-[9px] text-white no-underline md:mr-5" aria-label="kinetic home">
@@ -33,7 +35,7 @@ export function SiteNav({ minimal = false, className = "" }: { minimal?: boolean
       <div className="ml-auto flex items-center gap-2">
         <a className="nl flex items-center gap-[7px]" href={LINKS.github} target="_blank" rel="noreferrer" title="Star Kinetic on GitHub">
           <Github size={18} />
-          <span className="tabular-nums">{STARS}</span>
+          <span className="tabular-nums">{stars ? formatStars(stars) : "Star"}</span>
         </a>
         {!minimal &&
           (user ? (
@@ -45,7 +47,7 @@ export function SiteNav({ minimal = false, className = "" }: { minimal?: boolean
               <Link href="/signin" className="nl hidden sm:block">
                 Sign in
               </Link>
-              <Link href="/signup" className="gb white">
+              <Link href="/components" className="gb white">
                 Get started
               </Link>
             </>

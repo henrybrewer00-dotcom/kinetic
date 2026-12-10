@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { COMPONENT_COUNT, CATEGORIES, countIn } from "@/lib/catalog";
+import { LINKS } from "@/lib/links";
 import { SiteNav } from "./SiteNav";
 import { useSession } from "./SessionProvider";
 import { useCopy } from "./CopyButton";
@@ -10,10 +12,10 @@ import { OdometerPricing, OtpInput, ToggleTiles } from "./Demos";
 import { FeedbackMini, InviteMini, UsageMini } from "./Previews";
 import { ArrowDown, CatIcon, ClaudeMark, Copy, CursorMark, Fire, Heart, Home, Logo, Logout, NewReleases, Search, Star, Tick, User } from "./Icons";
 
-const CATS: [string, number][] = [["Buttons", 4], ["Inputs", 12], ["Data", 9], ["Overlays", 6], ["Feedback", 4], ["Navigation", 4]];
-const TOTAL = 39;
+const CATS: [string, number][] = CATEGORIES.map((c) => [c, countIn(c)]);
+const TOTAL = COMPONENT_COUNT;
 
-type Item = { id: string; name: string; cat: string; kw: string; lines: number; stars: number; group: "new" | "trending"; star0?: boolean; fav0?: boolean; preview: React.ReactNode };
+type Item = { id: string; name: string; cat: string; kw: string; lines: number; stars: number; group: "new" | "trending"; preview: React.ReactNode };
 
 const scaled = (node: React.ReactNode, w: number, s: number) => (
   <div style={{ width: w, transform: `scale(${s})`, flex: "none" }}>{node}</div>
@@ -23,9 +25,9 @@ const ITEMS: Item[] = [
   { id: "invite-modal", name: "Invite modal", cat: "Overlays", kw: "invite teammates modal email team send", lines: 268, stars: 412, group: "new", preview: scaled(<InviteMini />, 232, 1) },
   { id: "usage-meter", name: "Plan usage meter", cat: "Data", kw: "plan usage meter chart bars limit billing", lines: 214, stars: 688, group: "new", preview: scaled(<UsageMini />, 232, 1) },
   { id: "feedback-widget", name: "Feedback widget", cat: "Feedback", kw: "feedback widget rating survey comment", lines: 176, stars: 903, group: "new", preview: scaled(<FeedbackMini />, 232, 1) },
-  { id: "hold-to-confirm", name: "Hold to confirm", cat: "Buttons", kw: "hold to confirm delete destructive button danger", lines: 142, stars: 2184, group: "trending", star0: true, fav0: true, preview: <div className="flex flex-col items-center gap-3"><HoldToConfirm /><span className="text-[12px] text-text-3">Removes acme-web and 214 deployments</span></div> },
-  { id: "odometer-pricing", name: "Odometer pricing", cat: "Data", kw: "odometer pricing toggle monthly yearly price number", lines: 118, stars: 1276, group: "trending", star0: true, preview: <OdometerPricing small /> },
-  { id: "otp-input", name: "OTP code input", cat: "Inputs", kw: "otp code input verification 2fa pin", lines: 96, stars: 1430, group: "trending", star0: true, fav0: true, preview: <OtpInput title="Enter verification code" hint="Click and type 482913" small /> },
+  { id: "hold-to-confirm", name: "Hold to confirm", cat: "Buttons", kw: "hold to confirm delete destructive button danger", lines: 142, stars: 2184, group: "trending", preview: <div className="flex flex-col items-center gap-3"><HoldToConfirm /><span className="text-[12px] text-text-3">Removes acme-web and 214 deployments</span></div> },
+  { id: "odometer-pricing", name: "Odometer pricing", cat: "Data", kw: "odometer pricing toggle monthly yearly price number", lines: 118, stars: 1276, group: "trending", preview: <OdometerPricing small /> },
+  { id: "otp-input", name: "OTP code input", cat: "Inputs", kw: "otp code input verification 2fa pin", lines: 96, stars: 1430, group: "trending", preview: <OtpInput title="Enter verification code" hint="Click and type 482913" small /> },
   { id: "toggles", name: "Toggles with personality", cat: "Inputs", kw: "toggles switch personality dark mode notifications sounds", lines: 154, stars: 1109, group: "trending", preview: <div className="w-[520px] flex-none scale-[.5]"><ToggleTiles /></div> },
 ];
 
@@ -59,14 +61,32 @@ export function Library() {
   const [cat, setCat] = useState("all");
   const [q, setQ] = useState("");
   const [byStars, setByStars] = useState(true);
-  const [starred, setStarred] = useState(() => new Set(ITEMS.filter((i) => i.star0).map((i) => i.id)));
-  const [favs, setFavs] = useState(() => new Set(ITEMS.filter((i) => i.fav0).map((i) => i.id)));
+  const [starred, setStarred] = useState<Set<string>>(() => new Set());
+  const [favs, setFavs] = useState<Set<string>>(() => new Set());
+  const storeKey = user ? `kinetic:${user.provider}:${user.email ?? user.name}` : null;
+
+  // Stars and favourites belong to the signed-in account.
+  useEffect(() => {
+    if (!storeKey) { setStarred(new Set()); setFavs(new Set()); return; }
+    try {
+      const d = JSON.parse(localStorage.getItem(storeKey) || "{}");
+      setStarred(new Set(d.starred ?? []));
+      setFavs(new Set(d.favs ?? []));
+    } catch {}
+  }, [storeKey]);
+  useEffect(() => {
+    if (storeKey) localStorage.setItem(storeKey, JSON.stringify({ starred: [...starred], favs: [...favs] }));
+  }, [storeKey, starred, favs]);
+
+  const needAccount = (what: string) => {
+    if (user) return false;
+    setToast(`Sign in to save ${what}. Copying never needs an account.`);
+    timers.current.push(window.setTimeout(() => setToast(null), 2600));
+    return true;
+  };
   const [agents, setAgents] = useState({ claude: true, cursor: false });
   const [toast, setToast] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
-  const [asking, setAsking] = useState(false);
-  const [req, setReq] = useState("");
-  const [requested, setRequested] = useState(false);
   const search = useRef<HTMLInputElement>(null);
   const timers = useRef<number[]>([]);
 
@@ -87,7 +107,7 @@ export function Library() {
     if (n.has(id)) n.delete(id); else n.add(id);
     return n;
   };
-  const count = (it: Item) => it.stars - (it.star0 ? 1 : 0) + (starred.has(it.id) ? 1 : 0);
+  const count = (it: Item) => it.stars + (starred.has(it.id) ? 1 : 0);
 
   const copyPrompt = (it: Item) => {
     navigator.clipboard?.writeText(`Use the kinetic MCP to add ${it.id}`).catch(() => {});
@@ -107,7 +127,7 @@ export function Library() {
       if (view === "starred") return starred.has(it.id);
       return true;
     });
-    const n = (it: Item) => it.stars - (it.star0 ? 1 : 0) + (starred.has(it.id) ? 1 : 0);
+    const n = (it: Item) => it.stars + (starred.has(it.id) ? 1 : 0);
     return list.sort((a, b) => (byStars ? n(b) - n(a) : a.name.localeCompare(b.name)));
   }, [q, cat, view, favs, starred, byStars]);
 
@@ -162,7 +182,7 @@ export function Library() {
             </div>
           ) : (
             <div className="flex flex-col gap-2.5 pt-0.5">
-              <p className="px-2.5 text-[13px] leading-[1.45] text-text-2">Sign in to keep your stars and favourites on every device.</p>
+              <p className="px-2.5 text-[13px] leading-[1.45] text-text-2">Everything here is free to copy. Sign in to keep stars and favourites.</p>
               <Link href="/signin" className="acc-in">Sign in</Link>
             </div>
           )}
@@ -177,7 +197,7 @@ export function Library() {
             <h1 className="disp relative px-4 text-center text-[26px] font-medium leading-[1.1] tracking-[-0.025em] md:text-[30px]">Find your next component</h1>
             <label className="relative flex h-[52px] w-[calc(100%-32px)] max-w-[560px] items-center gap-2.5 rounded-2xl bg-white pl-4 pr-2.5 text-text-3 shadow-[0_1px_2px_rgba(10,40,90,.1),0_8px_20px_-10px_rgba(10,40,90,.25)]">
               <Search size={20} className="text-text-2" />
-              <input ref={search} value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${TOTAL} components, like “confirm” or “date”`} aria-label="Search components" className="min-w-0 flex-1 border-0 bg-transparent text-[15px] text-text outline-none" />
+              <input ref={search} value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${TOTAL} components, like “confirm” or “pricing”`} aria-label="Search components" className="min-w-0 flex-1 border-0 bg-transparent text-[15px] text-text outline-none" />
               <span className="hidden gap-1 sm:flex"><span className="kc">⌘</span><span className="kc">K</span></span>
             </label>
           </section>
@@ -196,17 +216,7 @@ export function Library() {
           {visible.length === 0 && (
             <div className="py-16 text-center">
               <p className="text-[15px] text-text-2">Nothing matches that yet.</p>
-              {requested ? (
-                <p className="mt-3.5 text-[14px] text-text-2">Thanks. It’s on the request board, and we’ll email you when it ships.</p>
-              ) : asking ? (
-                // TODO: send the request to a backend; it is only acknowledged locally.
-                <form className="em-f mt-4 flex justify-center gap-2" onSubmit={(e) => { e.preventDefault(); if (req.trim()) setRequested(true); }}>
-                  <input autoFocus value={req} onChange={(e) => setReq(e.target.value)} placeholder="What should it do?" aria-label="What should it do?" />
-                  <button type="submit" className="gb !h-10">Send request</button>
-                </form>
-              ) : (
-                <p className="mt-1.5 text-[15px]"><button className="cursor-pointer border-0 bg-transparent p-0 text-accent hover:underline" onClick={() => { setAsking(true); setReq(q); }}>Request it</button></p>
-              )}
+              <p className="mt-1.5 text-[15px]"><a className="text-accent no-underline hover:underline" href={LINKS.request + encodeURIComponent(q.trim())} target="_blank" rel="noreferrer">Request it on GitHub</a></p>
             </div>
           )}
 
@@ -228,11 +238,11 @@ export function Library() {
                           <div className="nm">{it.name}</div>
                           <div className="cg">{it.cat} · {it.lines} lines</div>
                         </div>
-                        <button className={`ib star ${s ? "on" : ""}`} aria-pressed={s} aria-label="Star" onClick={() => setStarred((x) => toggleIn(x, it.id))}>
+                        <button className={`ib star ${s ? "on" : ""}`} aria-pressed={s} aria-label="Star" onClick={() => { if (!needAccount("stars")) setStarred((x) => toggleIn(x, it.id)); }}>
                           <span className="o"><Star /></span><span className="f"><Star filled /></span>
                           <span>{count(it).toLocaleString("en-US")}</span>
                         </button>
-                        <button className={`ib fav ${f ? "on" : ""}`} aria-pressed={f} aria-label="Favourite" onClick={() => setFavs((x) => toggleIn(x, it.id))}>
+                        <button className={`ib fav ${f ? "on" : ""}`} aria-pressed={f} aria-label="Favourite" onClick={() => { if (!needAccount("favourites")) setFavs((x) => toggleIn(x, it.id)); }}>
                           <span className="o"><Heart /></span><span className="f"><Heart filled /></span>
                         </button>
                         <button className={`ib cpy ${copied === it.id ? "on" : ""}`} aria-label="Copy prompt" onClick={() => copyPrompt(it)}>

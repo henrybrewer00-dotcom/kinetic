@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Close, Github, Google, Heart, Logo, Mail, Tick } from "./Icons";
+import { ArrowLeft, Close, Github, Google, Heart, Logo, Tick } from "./Icons";
 
 const ERRORS: Record<string, string> = {
   config: "Sign-in isn’t configured on this deployment yet.",
@@ -14,8 +14,6 @@ const ERRORS: Record<string, string> = {
 
 export function AuthScreen({ mode }: { mode: "signup" | "signin" }) {
   const signin = mode === "signin";
-  const [email, setEmail] = useState("");
-  const [sent, setSent] = useState(false);
   const [terms, setTerms] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -55,7 +53,7 @@ export function AuthScreen({ mode }: { mode: "signup" | "signin" }) {
           <div className="flex">
             {["w31", "m44", "w58"].map((p, i) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={p} alt="" src={`https://usefolio.sh/api/portrait/${p}`} className={`h-7 w-7 rounded-full border-2 border-white ${i ? "-ml-[9px]" : ""}`} />
+              <img key={p} alt="" src={`/portraits/${p}.jpg`} className={`h-7 w-7 rounded-full border-2 border-white ${i ? "-ml-[9px]" : ""}`} />
             ))}
           </div>
           <div className="text-[13px] leading-[1.35]"><b className="font-medium">Maya, Jon, Priya</b><div className="text-text-3">joined Acme</div></div>
@@ -66,33 +64,16 @@ export function AuthScreen({ mode }: { mode: "signup" | "signin" }) {
         </div>
 
         <div className="relative flex w-full max-w-[440px] flex-col rounded-[32px] bg-white p-6 shadow-[0_1px_2px_rgba(10,40,90,.08),0_12px_32px_-12px_rgba(10,40,90,.2)] sm:p-10">
-          <h1 className="disp text-balance text-[30px] font-medium leading-[1.15] tracking-[-0.025em]">{signin ? "Welcome back" : "Get the whole library, free"}</h1>
+          <h1 className="disp text-balance text-[30px] font-medium leading-[1.15] tracking-[-0.025em]">{signin ? "Welcome back" : "Save the ones you like"}</h1>
           <p className="mt-2.5 text-[15px] leading-[1.5] text-text-2">
-            {signin ? "Sign in to pick up your stars, favourites and agent setup where you left them." : "Star what you like, save favourites and copy any component straight into your agent."}
+            {signin ? "Sign in to pick up your stars and favourites where you left them." : "Every component is free to copy without an account. Sign in to keep your stars and favourites."}
           </p>
           {error && <p role="alert" className="mt-4 rounded-xl bg-danger-soft px-3 py-2 text-[13px] text-danger">{error}</p>}
           <div className="mt-7 flex flex-col gap-2.5">
             <a className="ab k" href="/api/auth/github"><Github size={20} />Continue with GitHub</a>
             <a className="ab g" href="/api/auth/google"><Google />Continue with Google</a>
           </div>
-          <div className="my-[22px] flex items-center gap-3.5 text-[13px] text-text-3"><span className="h-px flex-1 bg-border" />or use email<span className="h-px flex-1 bg-border" /></div>
-          {sent ? (
-            <div className="flex items-start gap-3 rounded-2xl bg-[#f7f7f7] p-4">
-              <Mail size={20} className="mt-px flex-none" />
-              <div className="min-w-0 text-[14px] leading-[1.45]">
-                <div className="font-medium">Check your inbox</div>
-                <div className="mt-0.5 text-text-2">We sent a link to <span className="break-all text-text">{email || "your email"}</span>. It signs you in and expires in 15 minutes.</div>
-                <button className="mt-2 cursor-pointer border-0 bg-transparent p-0 text-[13px] font-medium text-accent" onClick={() => setSent(false)}>Use a different email</button>
-              </div>
-            </div>
-          ) : (
-            // TODO: send a real magic link; for now this only shows the confirmation state.
-            <form className="flex flex-col gap-2.5" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
-              <input className="in" type="email" required placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} aria-label="Email" />
-              <button className="ab s" type="submit">{signin ? "Email me a sign-in link" : "Send me a magic link"}</button>
-            </form>
-          )}
-          <p className="mt-[22px] text-center text-[14px] text-text-2">
+          <p className="mt-6 text-center text-[14px] text-text-2">
             {signin ? <>New to Kinetic? <Link href="/signup" className={switchLink}>Create an account</Link></> : <>Already have an account? <Link href="/signin" className={switchLink}>Sign in</Link></>}
           </p>
           <p className="mt-3.5 text-center text-[13px] leading-[1.5] text-text-3">

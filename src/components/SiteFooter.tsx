@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LINKS } from "@/lib/links";
 
 export function SiteFooter({ className = "" }: { className?: string }) {
@@ -7,9 +8,9 @@ export function SiteFooter({ className = "" }: { className?: string }) {
       <span className="disp text-[15px] font-semibold text-text">kinetic</span>
       <span>MIT licensed. Built in the open.</span>
       <span className="ml-auto flex gap-6">
+        <Link className={a} href="/docs">Docs</Link>
+        <Link className={a} href="/changelog">Changelog</Link>
         <a className={a} href={LINKS.github} target="_blank" rel="noreferrer" title="Kinetic on GitHub">GitHub</a>
-        <a className={a} href={LINKS.discord} target="_blank" rel="noreferrer" title="Join the Discord">Discord</a>
-        <a className={a} href={LINKS.x} target="_blank" rel="noreferrer" title="Kinetic on X">X</a>
       </span>
     </footer>
   );
