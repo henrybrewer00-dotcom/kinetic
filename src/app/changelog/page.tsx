@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { HoldToConfirm } from "@/components/HoldToConfirm";
-import { Mail, Tick } from "@/components/Icons";
+import { Github } from "@/components/Icons";
+import { LINKS } from "@/lib/links";
 
 const Tile = ({ name, cat, children }: { name: string; cat: string; children: React.ReactNode }) => (
   <Link href="/components" className="ctile">
@@ -16,9 +16,6 @@ const Tile = ({ name, cat, children }: { name: string; cat: string; children: Re
 const card = "w-[150px] max-w-full rounded-xl border border-black/[.06] bg-white p-3";
 
 export default function ChangelogPage() {
-  const [email, setEmail] = useState("");
-  const [sub, setSub] = useState(false);
-
   return (
     <div className="flex min-h-svh flex-col overflow-x-clip bg-white">
       <div className="sky" style={{ backgroundPosition: "center -520px" }}>
@@ -28,17 +25,9 @@ export default function ChangelogPage() {
             <h1 className="disp text-[40px] font-medium leading-[1.05] text-white md:text-[48px]">Changelog</h1>
             <p className="mt-3 text-[17px] text-white/90">New components every week. Here’s what shipped.</p>
           </div>
-          {/* TODO: persist subscribers (needs an email list backend). */}
-          <form
-            className="flex h-[52px] w-full max-w-[420px] items-center gap-1.5 rounded-2xl bg-white py-1 pl-4 pr-1 shadow-[0_1px_2px_rgba(10,40,90,.1),0_8px_20px_-10px_rgba(10,40,90,.25)]"
-            onSubmit={(e) => { e.preventDefault(); if (email.includes("@")) setSub(true); }}
-          >
-            <Mail className="flex-none text-text-2" />
-            <input type="email" required aria-label="Email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} className="min-w-0 flex-1 border-0 bg-transparent text-[15px] outline-none" />
-            <button type="submit" className="gb !h-11 !w-[118px] !px-4 !text-[14px]" disabled={sub}>
-              {sub ? <span className="flex items-center gap-1.5"><Tick size={16} />You’re in</span> : "Subscribe"}
-            </button>
-          </form>
+          <a href={LINKS.releases} target="_blank" rel="noreferrer" className="gb white !h-11 !px-5 !text-[14px]">
+            <Github size={18} />Get release notes on GitHub
+          </a>
         </div>
         <div className="sky-fade" />
       </div>
