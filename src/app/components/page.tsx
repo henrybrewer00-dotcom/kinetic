@@ -1,7 +1,7 @@
-import { Library } from "@/components/Library";
+import { Browse } from "@/components/Browse";
 
 export const metadata = { title: "Components · kinetic" };
 
 export default function ComponentsPage() {
-  return <Library />;
+  return <Browse />;
 }
