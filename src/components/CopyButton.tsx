@@ -1,0 +1,43 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Copy, Tick } from "./Icons";
+
+export function useCopy(text: string, ms = 1600) {
+  const [ok, setOk] = useState(false);
+  const t = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(t.current), []);
+  const copy = () => {
+    navigator.clipboard?.writeText(text).catch(() => {});
+    setOk(true);
+    window.clearTimeout(t.current);
+    t.current = window.setTimeout(() => setOk(false), ms);
+  };
+  return { ok, copy };
+}
+
+/** Icon button that copies `text` and flips to a tick. */
+export function CopyButton({ text }: { text: string }) {
+  const { ok, copy } = useCopy(text);
+  return (
+    <button className="cpb" aria-label="Copy" onClick={copy}>
+      {ok ? <Tick size={18} className="text-text" /> : <Copy size={18} />}
+    </button>
+  );
+}
+
+/** The morphing "Copied!" pill from the landing hero. */
+export function MorphCopy({ text }: { text: string }) {
+  const { ok, copy } = useCopy(text, 2000);
+  return (
+    <button aria-label="Copy" className={`cp ${ok ? "on" : ""}`} onClick={copy}>
+      <span className="cp-ic" style={{ order: 1 }}>
+        <Copy className="ic-copy" />
+        <svg className="ic-chk" width="18" height="18" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24">
+          <path d="M5 12.5l4.5 4.5L19 7.5" />
+        </svg>
+      </span>
+      <span className="cp-t" style={{ order: 2 }}>Copied!</span>
+    </button>
+  );
+}
