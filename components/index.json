@@ -1,10 +1,87 @@
 [
   {
-    "slug": "agent-run-stack",
-    "name": "Agent Run Stack",
-    "category": "Data",
+    "slug": "aurora-background",
+    "name": "Aurora Background",
+    "category": "Backgrounds",
     "width": 640,
-    "height": 600
+    "height": 440
+  },
+  {
+    "slug": "gradient-mesh",
+    "name": "Gradient Mesh",
+    "category": "Backgrounds",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "interactive-dot-grid",
+    "name": "Interactive Dot Grid",
+    "category": "Backgrounds",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "shimmer-text",
+    "name": "Shimmer Text",
+    "category": "Text",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "scramble-text",
+    "name": "Scramble Text",
+    "category": "Text",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "gradient-text",
+    "name": "Gradient Text",
+    "category": "Text",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "logo-marquee",
+    "name": "Logo Marquee",
+    "category": "Effects",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "border-beam",
+    "name": "Border Beam",
+    "category": "Effects",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "spotlight-cards",
+    "name": "Spotlight Cards",
+    "category": "Effects",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "tilt-card",
+    "name": "Tilt Card",
+    "category": "Effects",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "magnifying-dock",
+    "name": "Magnifying Dock",
+    "category": "Effects",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "hero-block",
+    "name": "Hero Block",
+    "category": "Effects",
+    "width": 640,
+    "height": 520
   },
   {
     "slug": "odometer-pricing-toggle",
@@ -21,13 +98,6 @@
     "height": 440
   },
   {
-    "slug": "otp-code-input",
-    "name": "OTP Code Input",
-    "category": "Inputs",
-    "width": 640,
-    "height": 440
-  },
-  {
     "slug": "morphing-copy-button",
     "name": "Morphing Copy Button",
     "category": "Buttons",
@@ -35,11 +105,18 @@
     "height": 440
   },
   {
-    "slug": "avatar-stack",
-    "name": "Avatar Stack",
-    "category": "Data",
+    "slug": "toggles-with-personality",
+    "name": "Toggles with Personality",
+    "category": "Buttons",
     "width": 640,
-    "height": 520
+    "height": 440
+  },
+  {
+    "slug": "otp-code-input",
+    "name": "OTP Code Input",
+    "category": "Inputs",
+    "width": 640,
+    "height": 440
   },
   {
     "slug": "password-strength-meter",
@@ -63,39 +140,11 @@
     "height": 520
   },
   {
-    "slug": "dynamic-island-notification",
-    "name": "Dynamic Island Notification",
-    "category": "Overlays",
-    "width": 640,
-    "height": 440
-  },
-  {
-    "slug": "card-stack-carousel",
-    "name": "Card Stack Carousel",
-    "category": "Navigation",
-    "width": 640,
-    "height": 520
-  },
-  {
     "slug": "glowing-border-input",
     "name": "Glowing Border Input",
     "category": "Inputs",
     "width": 640,
     "height": 440
-  },
-  {
-    "slug": "toggles-with-personality",
-    "name": "Toggles with Personality",
-    "category": "Buttons",
-    "width": 640,
-    "height": 440
-  },
-  {
-    "slug": "accordion-with-morphing-icon",
-    "name": "Accordion with Morphing Icon",
-    "category": "Navigation",
-    "width": 640,
-    "height": 520
   },
   {
     "slug": "file-upload-dropzone",
@@ -112,39 +161,11 @@
     "height": 600
   },
   {
-    "slug": "onboarding-checklist",
-    "name": "Onboarding Checklist",
-    "category": "Feedback",
-    "width": 640,
-    "height": 520
-  },
-  {
-    "slug": "empty-state-with-action",
-    "name": "Empty State with Action",
-    "category": "Feedback",
-    "width": 640,
-    "height": 520
-  },
-  {
-    "slug": "settings-save-bar",
-    "name": "Settings Save Bar",
-    "category": "Feedback",
-    "width": 640,
-    "height": 560
-  },
-  {
     "slug": "multi-select-tag-input",
     "name": "Multi-select Tag Input",
     "category": "Inputs",
     "width": 640,
     "height": 520
-  },
-  {
-    "slug": "notification-center",
-    "name": "Notification Center",
-    "category": "Overlays",
-    "width": 640,
-    "height": 640
   },
   {
     "slug": "inline-edit-field",
@@ -154,11 +175,32 @@
     "height": 440
   },
   {
-    "slug": "invite-teammates-modal",
-    "name": "Invite Teammates Modal",
-    "category": "Overlays",
+    "slug": "avatar-upload-with-crop",
+    "name": "Avatar Upload with Crop",
+    "category": "Inputs",
     "width": 640,
-    "height": 560
+    "height": 600
+  },
+  {
+    "slug": "phone-number-input",
+    "name": "Phone Number Input",
+    "category": "Inputs",
+    "width": 640,
+    "height": 520
+  },
+  {
+    "slug": "agent-run-stack",
+    "name": "Agent Run Stack",
+    "category": "Data",
+    "width": 640,
+    "height": 600
+  },
+  {
+    "slug": "avatar-stack",
+    "name": "Avatar Stack",
+    "category": "Data",
+    "width": 640,
+    "height": 520
   },
   {
     "slug": "plan-usage-meter",
@@ -173,41 +215,6 @@
     "category": "Data",
     "width": 640,
     "height": 560
-  },
-  {
-    "slug": "avatar-upload-with-crop",
-    "name": "Avatar Upload with Crop",
-    "category": "Inputs",
-    "width": 640,
-    "height": 600
-  },
-  {
-    "slug": "feedback-widget",
-    "name": "Feedback Widget",
-    "category": "Feedback",
-    "width": 640,
-    "height": 580
-  },
-  {
-    "slug": "whats-new-popover",
-    "name": "What's New Popover",
-    "category": "Overlays",
-    "width": 640,
-    "height": 520
-  },
-  {
-    "slug": "keyboard-shortcuts-sheet",
-    "name": "Keyboard Shortcuts Sheet",
-    "category": "Overlays",
-    "width": 640,
-    "height": 560
-  },
-  {
-    "slug": "filter-bar",
-    "name": "Filter Bar",
-    "category": "Navigation",
-    "width": 640,
-    "height": 480
   },
   {
     "slug": "kanban-board",
@@ -238,11 +245,81 @@
     "height": 580
   },
   {
+    "slug": "feature-request-board",
+    "name": "Feature Request Board",
+    "category": "Data",
+    "width": 640,
+    "height": 640
+  },
+  {
+    "slug": "dynamic-island-notification",
+    "name": "Dynamic Island Notification",
+    "category": "Overlays",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "notification-center",
+    "name": "Notification Center",
+    "category": "Overlays",
+    "width": 640,
+    "height": 640
+  },
+  {
+    "slug": "invite-teammates-modal",
+    "name": "Invite Teammates Modal",
+    "category": "Overlays",
+    "width": 640,
+    "height": 560
+  },
+  {
+    "slug": "whats-new-popover",
+    "name": "What's New Popover",
+    "category": "Overlays",
+    "width": 640,
+    "height": 520
+  },
+  {
+    "slug": "keyboard-shortcuts-sheet",
+    "name": "Keyboard Shortcuts Sheet",
+    "category": "Overlays",
+    "width": 640,
+    "height": 560
+  },
+  {
     "slug": "product-tour",
     "name": "Product Tour",
     "category": "Overlays",
     "width": 640,
     "height": 520
+  },
+  {
+    "slug": "onboarding-checklist",
+    "name": "Onboarding Checklist",
+    "category": "Feedback",
+    "width": 640,
+    "height": 520
+  },
+  {
+    "slug": "empty-state-with-action",
+    "name": "Empty State with Action",
+    "category": "Feedback",
+    "width": 640,
+    "height": 520
+  },
+  {
+    "slug": "settings-save-bar",
+    "name": "Settings Save Bar",
+    "category": "Feedback",
+    "width": 640,
+    "height": 560
+  },
+  {
+    "slug": "feedback-widget",
+    "name": "Feedback Widget",
+    "category": "Feedback",
+    "width": 640,
+    "height": 580
   },
   {
     "slug": "skeleton-loader",
@@ -252,18 +329,25 @@
     "height": 540
   },
   {
-    "slug": "feature-request-board",
-    "name": "Feature Request Board",
-    "category": "Data",
-    "width": 640,
-    "height": 640
-  },
-  {
-    "slug": "phone-number-input",
-    "name": "Phone Number Input",
-    "category": "Inputs",
+    "slug": "card-stack-carousel",
+    "name": "Card Stack Carousel",
+    "category": "Navigation",
     "width": 640,
     "height": 520
+  },
+  {
+    "slug": "accordion-with-morphing-icon",
+    "name": "Accordion with Morphing Icon",
+    "category": "Navigation",
+    "width": 640,
+    "height": 520
+  },
+  {
+    "slug": "filter-bar",
+    "name": "Filter Bar",
+    "category": "Navigation",
+    "width": 640,
+    "height": 480
   },
   {
     "slug": "file-tree",
