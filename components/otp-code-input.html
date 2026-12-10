@@ -1,0 +1,157 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Inter+Tight:wght@400..800&display=swap"><style>html,body{margin:0;height:100%;background:transparent}html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+:host{cursor:inherit}
+.__root{--accent:initial;--accent-brush:initial;--accent-hover:initial;--accent-soft:initial;--agent-lch:initial;--canvas-bg:initial;--font-mono:initial;--font-sans:initial;--iz:initial;--menu-bg:initial;--primary:initial;--primary-hover:initial;--primary-text:initial;--seg-on:initial;--ui-bg:initial;--ui-border:initial;--ui-chrome:initial;--ui-faint:initial;--ui-field:initial;--ui-field-hover:initial;--ui-line:initial;--ui-muted:initial;--ui-panel:initial;--ui-seg:initial;--ui-text:initial;--ui-text-2:initial}
+*,*::before,*::after{box-sizing:border-box}
+[data-id]{margin:0}
+:where(h1,h2,h3,h4,h5,h6,p,figure,blockquote,ul,ol,dl){margin:0}
+:where(ul,ol){padding:0;list-style:none}
+:where(button,input,select,textarea){font:inherit;color:inherit;letter-spacing:inherit}
+:where(button){background:none;border:0;padding:0;cursor:pointer}
+:where(img,svg,video){display:block;max-width:100%}
+.__root>:where(img,svg,video){max-width:none}
+:where(a){color:inherit;text-decoration:none}
+template{display:none!important}
+.__root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:1.4;color:#111;-webkit-font-smoothing:antialiased}
+[contenteditable]{outline:none;cursor:text}[data-navigate],[data-back],[data-overlay],[data-close],[data-url]{cursor:var(--cur-pointer,pointer)}.__root{--accent:#1a6dff;--accent-fg:#ffffff;--accent-hover:#0f5fe8;--accent-soft:#eaf1ff;--bg:#ffffff;--border:#ebebeb;--border-strong:#dedede;--danger:#d63a2f;--danger-soft:#fdecea;--font-display:'Inter Tight', Inter, sans-serif;--grid:#eceefa;--ink:#0b0b0c;--stage:#dfe1f4;--success:#17914a;--success-soft:#e7f6ec;--surface:#ffffff;--surface-2:#f4f4f4;--text:#141414;--text-2:#5c5c5c;--text-3:#767676;--warning:#e08a00;--warning-strong:#a86400}.__root>*{--accent:#1a6dff!important;--accent-fg:#ffffff!important;--accent-hover:#0f5fe8!important;--accent-soft:#eaf1ff!important;--bg:#ffffff!important;--border:#ebebeb!important;--border-strong:#dedede!important;--danger:#d63a2f!important;--danger-soft:#fdecea!important;--font-display:'Inter Tight', Inter, sans-serif!important;--grid:#eceefa!important;--ink:#0b0b0c!important;--stage:#dfe1f4!important;--success:#17914a!important;--success-soft:#e7f6ec!important;--surface:#ffffff!important;--surface-2:#f4f4f4!important;--text:#141414!important;--text-2:#5c5c5c!important;--text-3:#767676!important;--warning:#e08a00!important;--warning-strong:#a86400!important}[data-folio-off]{display:none!important}[data-set],[data-toggle],[data-hold],[data-press]{cursor:var(--cur-pointer,pointer)}[data-hold],[data-press]{user-select:none;-webkit-user-select:none;touch-action:none}:where([data-when]){transition:all .3s cubic-bezier(.2,.8,.2,1)}img[data-folio-missing]{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect width='8' height='8' fill='%23ececec'/%3E%3C/svg%3E");object-fit:fill}</style></head><body><div class="__root"><div data-name="OTP Code Input" style="width: 640px; height: 440px; background: var(--bg); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: Inter, sans-serif; letter-spacing: -0.01em; color: var(--text)"><style>
+.otp-w{display:flex;flex-direction:column;align-items:center;gap:20px}
+.otp-h{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.otp{position:relative;display:flex;gap:10px;perspective:400px}
+.otp input{position:absolute;inset:0;opacity:0;font-size:16px;cursor:text;z-index:2;caret-color:transparent}
+.otp .gap{width:6px}
+.bx{position:relative;width:52px;height:64px;border-radius:12px;border:1px solid var(--border-strong);background:#fff;display:flex;align-items:center;justify-content:center;font:600 28px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--text);transition:border-color .2s,box-shadow .2s,background .3s,color .3s}
+
+.bx.cur{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.bx.cur:empty::before{content:"";width:2px;height:26px;border-radius:1px;background:var(--accent);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.bx span{display:block;transform-origin:50% 50%;backface-visibility:hidden}
+.bx span.flip{animation:flip .42s cubic-bezier(.3,1.25,.5,1)}
+@keyframes flip{0%{transform:rotateX(-100deg);opacity:.2}55%{opacity:1}100%{transform:rotateX(0)}}
+.otp.bad{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
+.otp.bad .bx{border-color:var(--danger);background:var(--danger-soft);color:var(--danger);box-shadow:none}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
+.otp.ok .bx{animation:wave .5s cubic-bezier(.3,1.3,.5,1) both;animation-delay:calc(var(--i)*60ms)}
+@keyframes wave{0%{transform:none}40%{transform:translateY(-6px) scale(1.04);border-color:var(--success);background:var(--success-soft);color:var(--success)}100%{transform:none;border-color:var(--success);background:var(--success-soft);color:var(--success)}}
+.otp-msg{position:relative;height:18px;width:320px;font-size:13px;text-align:center}
+.otp-msg span{position:absolute;inset:0;transition:opacity .2s,transform .3s cubic-bezier(.3,1.3,.5,1)}
+.otp-msg .m2,.otp-msg .m3{opacity:0;transform:translateY(6px)}
+.st-bad .m1,.st-ok .m1{opacity:0;transform:translateY(-6px)}
+.st-bad .m2,.st-ok .m3{opacity:1;transform:none}
+</style><div data-name="OTP input" class="otp-w" id="otpw"><div class="otp-h"><div style="font-size: 18px; font-weight: 600; letter-spacing: -0.02em">Enter verification code</div><div style="font-size: 14px; color: var(--text-2)">We sent a 6-digit code to +1 (415) ••• 4821</div></div><div data-name="Boxes" class="otp" id="otp"><input id="otpi" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="Verification code"><div class="bx cur" style="--i: 0"></div><div class="bx" style="--i: 1"></div><div class="bx" style="--i: 2"></div><div class="gap"></div><div class="bx" style="--i: 3"></div><div class="bx" style="--i: 4"></div><div class="bx" style="--i: 5"></div></div><div class="otp-msg"><span class="m1" style="color: var(--text-3)">Resend code in 0:24</span><span class="m2" style="color: var(--danger)">That code didn’t match. Try again.</span><span class="m3" style="color: var(--success)">Verified</span></div></div><script>
+(function(){
+  var inp=document.getElementById('otpi'),wrap=document.getElementById('otp'),w=document.getElementById('otpw');
+  var bx=[].slice.call(wrap.querySelectorAll('.bx')),prev='',CODE='482913';
+  function render(v){
+    bx.forEach(function(b,i){
+      var d=v[i]||'';
+      if(d!==(prev[i]||'')){ b.innerHTML=d?'<span class="flip">'+d+'</span>':''; }
+      b.classList.toggle('cur',i===Math.min(v.length,5)&&document.activeElement===inp&&v.length<6);
+    });
+    prev=v;
+  }
+  inp.addEventListener('focus',function(){render(inp.value)});
+  inp.addEventListener('blur',function(){bx.forEach(function(b){b.classList.remove('cur')})});
+  inp.addEventListener('input',function(){
+    var v=inp.value.replace(/\D/g,'').slice(0,6); inp.value=v;
+    wrap.classList.remove('bad','ok'); w.classList.remove('st-bad','st-ok');
+    render(v);
+    if(v.length===6){
+      setTimeout(function(){
+        if(v===CODE){wrap.classList.add('ok');w.classList.add('st-ok');inp.blur();}
+        else{void wrap.offsetWidth;wrap.classList.add('bad');w.classList.add('st-bad');
+          setTimeout(function(){inp.value='';prev='';bx.forEach(function(b){b.innerHTML=''});wrap.classList.remove('bad');render('');inp.focus();},900);}
+      },380);
+    }
+  });
+  inp.focus();
+})();
+</script></div></div><script>(function(){
+var CANVAS=false;
+[].forEach.call(document.querySelectorAll('*'),function(el){[].slice.call(el.attributes).forEach(function(a){
+ if(a.name.slice(0,2)!=='on')return;
+ try{el.addEventListener(a.name.slice(2),new Function('event',a.value))}catch(e){}
+ el.removeAttribute(a.name);
+})});
+var send=function(m){parent.postMessage(Object.assign({__folio:1},m),'*')};
+var typing=function(t){return !!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))};
+window.folio={navigate:function(f,t){send({type:'nav',navigate:f,transition:t})},back:function(){send({type:'nav',back:true})},overlay:function(f){send({type:'nav',overlay:f})},close:function(){send({type:'nav',close:true})}};
+document.addEventListener('click',function(e){
+ var t=e.target.closest&&e.target.closest('[data-navigate],[data-back],[data-overlay],[data-close],[data-url]');
+ if(t&&t.matches('[disabled],[aria-disabled=true],.is-disabled,.disabled')){e.preventDefault();return}
+ if(!t)return;
+ e.preventDefault();
+ send({type:'nav',navigate:t.getAttribute('data-navigate'),transition:t.getAttribute('data-transition'),back:t.hasAttribute('data-back'),overlay:t.getAttribute('data-overlay'),close:t.hasAttribute('data-close'),url:t.getAttribute('data-url')});
+},false);
+// A click that changes state is a step Back can undo; capture runs before the state changes.
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-set],[data-toggle]');if(t&&!t.closest('[disabled],[aria-disabled=true],.is-disabled,.disabled')){send({type:'step'});focusRevealed(t.getBoundingClientRect())}},true);
+// A field the click just brought into view where you clicked (a button opening into it) takes the cursor, so you can type
+// straight away, as in the real product. Not one that's back elsewhere on the screen, like a form you returned to: that
+// would take the keys meant for the canvas.
+var FIELDS='input:not([type=checkbox],[type=radio],[type=range],[type=hidden],[disabled]),textarea:not([disabled]),[contenteditable]:not([contenteditable=false])';
+var shown=function(el){return el.checkVisibility({opacityProperty:true,visibilityProperty:true})&&getComputedStyle(el).pointerEvents!=='none'};
+function focusRevealed(at){var before=[].filter.call(document.querySelectorAll(FIELDS),shown);
+ var near=function(f){var r=f.getBoundingClientRect();return r.left<at.right+24&&r.right>at.left-24&&r.top<at.bottom+24&&r.bottom>at.top-24};
+ [60,360].forEach(function(ms){setTimeout(function(){if(typing(document.activeElement))return;
+  var el=[].find.call(document.querySelectorAll(FIELDS),function(f){return before.indexOf(f)<0&&shown(f)&&near(f)});if(el)el.focus({preventScroll:true})},ms)})}
+document.addEventListener('submit',function(e){e.preventDefault()},true);
+document.addEventListener('keydown',function(e){
+ if(typing(e.target))return;
+ if(CANVAS){send({type:'keydown',key:e.key,code:e.code,shift:e.shiftKey,meta:e.metaKey,ctrl:e.ctrlKey,alt:e.altKey});return}
+ if(e.key==='Escape')send({type:'esc'});else if((e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key==='f'||e.key==='F')&&!e.metaKey&&!e.ctrlKey&&!e.altKey)send({type:'key',key:e.key});
+});
+if(CANVAS){
+ var scrolls=function(el,dx,dy){for(;el&&el!==document.documentElement;el=el.parentElement){var s=getComputedStyle(el);
+  if(dy&&/(auto|scroll)/.test(s.overflowY)&&el.scrollHeight>el.clientHeight+1&&(dy<0?el.scrollTop>0:el.scrollTop+el.clientHeight<el.scrollHeight-1))return true;
+  if(dx&&/(auto|scroll)/.test(s.overflowX)&&el.scrollWidth>el.clientWidth+1&&(dx<0?el.scrollLeft>0:el.scrollLeft+el.clientWidth<el.scrollWidth-1))return true}return false};
+ window.addEventListener('wheel',function(e){
+  if(!e.ctrlKey&&!e.metaKey&&scrolls(e.target,e.deltaX,e.deltaY))return;
+  e.preventDefault();
+  send({type:'wheel',dx:e.deltaX,dy:e.deltaY,mode:e.deltaMode,ctrl:e.ctrlKey,meta:e.metaKey,shift:e.shiftKey,x:e.clientX,y:e.clientY});
+ },{passive:false});
+}
+// Morphs (see morph.ts): the new screen sets its side up held at the first frame, the old one hides what moves.
+var morphRects=function p(e,t,r){let n={};return[].forEach.call(e.querySelectorAll("[data-morph]"),e=>{if(e.closest("[data-folio-off]"))return;let i=e.getBoundingClientRect(),a=getComputedStyle(e);i.width&&i.height&&(n[e.getAttribute("data-morph")]={x:i.left-t,y:i.top-r,w:i.width,h:i.height,radius:a.borderRadius,bg:a.backgroundColor})}),n};var morphIn=function h(e,t,r,n,i,a){let o=[].filter.call(e.querySelectorAll("[data-morph]"),e=>!e.closest("[data-folio-off]")).filter(e=>r[e.getAttribute("data-morph")]),l=[],s=(e,t)=>{let r=e.animate(t,a);r.pause(),l.push(r)};t&&s(t,[{backgroundColor:"transparent"},{}]);let d=e=>!!e.animationName,f=e=>[].forEach.call(e.children,e=>{!(o.indexOf(e)>=0||e.getAnimations().some(d))&&(o.some(t=>e.contains(t))||e.getAnimations({subtree:!0}).some(d)?f(e):s(e,[{opacity:0},{}]))});return t&&f(t),o.forEach(e=>{for(let r=e;r&&r!==t;r=r.parentElement)r.getAnimations().forEach(e=>d(e)&&e.effect?.getComputedTiming().endTime!==1/0&&e.finish())}),o.forEach(e=>{let t=r[e.getAttribute("data-morph")],a=e.getBoundingClientRect();if(!a.width||!a.height)return;let o=getComputedStyle(e),l=Math.max(t.w/a.width,t.h/a.height),d=(a.width-t.w/l)/2,f=(a.height-t.h/l)/2;s(e,[{transform:`translate(${t.x+t.w/2-(a.left-n+a.width/2)}px,${t.y+t.h/2-(a.top-i+a.height/2)}px) scale(${l})`,clipPath:`inset(${f}px ${d}px round ${(parseFloat(t.radius)||0)/l}px)`,backgroundColor:t.bg},{transform:"none",clipPath:`inset(0px round ${parseFloat(o.borderRadius)||0}px)`,backgroundColor:o.backgroundColor}])}),l};var wholeMove=function g(e,t){let r=e.firstElementChild;return t.some(t=>{let n=t.effect?.target;return n===e||n===r})};var moveOf=function y(e,t,r,n,i,a,o){let l="data-"+t;if(![].some.call(e.querySelectorAll("style"),e=>(e.textContent||"").indexOf("["+l)>=0))return null;n&&[].forEach.call(e.querySelectorAll("[data-morph]"),e=>{let t=n[e.getAttribute("data-morph")];if(!t)return;e.getAnimations().forEach(e=>e.cancel());let r=e.getBoundingClientRect();if(!r.width||!r.height)return;e.style.setProperty("--from-x",t.x+t.w/2-(r.left-i+r.width/2)+"px"),e.style.setProperty("--from-y",t.y+t.h/2-(r.top-a+r.height/2)+"px"),e.style.setProperty("--from-sx",String(t.w/r.width)),e.style.setProperty("--from-sy",String(t.h/r.height));let o=Math.max(t.w/r.width,t.h/r.height);e.style.setProperty("--from-s",String(o)),e.style.setProperty("--from-clip",`inset(${(r.height-t.h/o)/2}px ${(r.width-t.w/o)/2}px round ${(parseFloat(t.radius)||0)/o}px)`)});let s="to"===t?e.getAnimations({subtree:!0}):[];e.setAttribute(l,r);let d=e.getAnimations({subtree:!0}).filter(e=>!!e.animationName&&0>s.indexOf(e));d.forEach(e=>(e.cancel(),e.play(),e.pause()));let f=e.firstElementChild;if("from"===t&&f&&d.length&&!(o&&!g(e,d))&&!d.some(e=>e.effect?.target===f)){let e={duration:w(d)/2,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"},t=d.map(e=>e.effect?.target).filter(e=>!!e),r=(t,r)=>{let n=t.animate(r,e);n.pause(),d.push(n)};r(f,[{backgroundColor:"transparent"},{}]);let n=e=>[].forEach.call(e.children,e=>{t.indexOf(e)>=0||(t.some(t=>e.contains(t))?n(e):r(e,[{opacity:0},{}]))});n(f)}return d};var moveDone=function(e){e.removeAttribute("data-from"),e.removeAttribute("data-to")};var runLength=function w(e){let t=0;return e.forEach(e=>{let r=e.effect?e.effect.getComputedTiming():null,n=r?Number(r.delay||0)+Number(r.duration||0):0,i=r&&isFinite(Number(r.endTime))?Number(r.endTime):n;i>t&&(t=i)}),t};var moveScreens=function(e,t,r,n,i,a,o,l,s){let d=l.morphable.indexOf(a)>=0,f=t.firstElementChild,c=f.getBoundingClientRect(),u=p(t,c.left,c.top),m=Object.keys(i).filter(e=>e in u),b={};m.forEach(e=>b[e]=i[e]);let v=t=>[].forEach.call(e.querySelectorAll("[data-morph]"),e=>m.indexOf(e.getAttribute("data-morph"))>=0&&e.animate([{opacity:0},{opacity:0}],{duration:t})),x=t=>e.animate([{opacity:1},{opacity:0}],{duration:t,easing:l.ease,fill:"forwards"}),$=e=>h(t,f,b,c.left,c.top,{duration:e,easing:l.ease,fill:"backwards"}),S=y(e,"to",n,null,0,0),O=!!(S&&g(e,S)),E=y(t,"from",r,i,c.left,c.top,O),A=O&&!(E&&g(t,E)),k=[];if(t.style.zIndex="1",E||S){let r=Math.max(E?w(E):0,S?w(S):0,E&&S||A?0:l.ms);A&&(e.style.zIndex="2"),(k=(E||(A?[]:m.length&&d?$(l.ms):[t.animate([{opacity:0},{opacity:1}],{duration:r,easing:l.ease})])).concat(S||[x(r)])).forEach(e=>e.play()),!A&&(E||d)&&v(r),setTimeout(s,r);return}if(m.length&&d)(k=$(l.ms)).forEach(e=>e.play()),v(l.ms),k.push(x(l.ms));else{let r=l.transitionFor(a,o);if(!r.ms)return s();e.style.zIndex=r.outOnTop?"2":"0",r.in&&k.push(t.animate(r.in,{duration:r.ms,easing:l.ease})),r.out&&k.push(e.animate(r.out,{duration:r.ms,easing:l.ease,fill:"forwards"}))}Promise.all(k.map(e=>e.finished)).then(s,s)};
+var held=[];
+window.addEventListener('message',function(e){var m=e.data;if(!m||!m.__folioMorph)return;
+ if(m.__folioMorph==='rects'){send({type:'rects',id:m.id,rects:morphRects(document,0,0)});return}
+ if(m.__folioMorph==='hide'){[].forEach.call(document.querySelectorAll('[data-morph]'),function(el){if(m.names.indexOf(el.getAttribute('data-morph'))>=0)el.animate([{opacity:0},{opacity:0}],{duration:m.ms})});return}
+ if(m.__folioMorph==='start'){held.forEach(function(a){a.play()});held=[];return}
+ var box=document.querySelector('.__root');
+ if(m.__folioMorph==='end'){moveDone(box);return}
+ // Leaving: its own written way out, held until the player says start. Answers how long it runs, if it writes one, and
+ // whether it moves as a whole.
+ if(m.__folioMorph==='leave'){var w=moveOf(box,'to',m.name,null,0,0);if(w)held=w;send({type:'rects',id:m.id,rects:w?{written:1,ms:runLength(w),whole:wholeMove(box,w)?1:0}:{}});return}
+ if(m.__folioMorph!=='play')return;
+ // Arriving, held at its first frame (where the old screen had things) until the player has shown the screen and says
+ // start: its own written way in, or else the morph. The design's own animations replay first, so the morph can skip
+ // those on what it carries. Under an old screen leaving as a whole, only its own parts move: it answers that it waits
+ // underneath.
+ replay();w=moveOf(box,'from',m.name,m.from,0,0,m.under);var under=m.under&&!(w&&wholeMove(box,w));
+ if(w)held=w;else if(m.morph&&!under)held=morphIn(document,document.querySelector('.__root>*'),m.from,0,0,{duration:m.ms,easing:m.ease,fill:'backwards'});
+ send({type:'rects',id:m.id,rects:w?{written:1,ms:runLength(w),under:under?1:0}:under?{under:1}:{}});
+});
+var folioState=function i(e,t,r){t.__touched||Object.defineProperty(t,"__touched",{value:new Set});let n=t.__touched,i=new Set,a=e=>{let t=e.trim();return"true"===t||"false"!==t&&(""===t||isNaN(Number(t))?t.replace(/^(['"])(.*)\1$/,"$2"):Number(t))},o=e=>{let r;if(e.includes("&&"))return e.split("&&").every(o);let n=e.trim(),i="!"===n[0];i&&(n=n.slice(1).trim());let l=n.match(/^([\w-]+)\s*(==|!=|>=|<=|>|<)\s*(.+)$/);if(l){let e=t[l[1]],n=a(l[3]);r="=="===l[2]?e==n:"!="===l[2]?e!=n:">"===l[2]?e>n:"<"===l[2]?e<n:">="===l[2]?e>=n:e<=n}else{let e=t[n];r=!!e&&"false"!==e&&"0"!==e}return i?!r:r},l=(t,r)=>e.querySelectorAll(t).forEach(r),s=e=>"checkbox"===e.type?e.checked:"number"===e.type||"range"===e.type?Number(e.value):e.value,d=()=>{l("[data-bind]",r=>{let a=r.getAttribute("data-bind");if(!(a in t)||!(n.has(a)||i.has(a)))return;let o=t[a];"checkbox"===r.type?r.checked=!!o&&"false"!==o:"radio"===r.type?r.checked=String(o)===r.value:r!==e.activeElement&&r.value!==String(o)&&(r.value=String(o))}),l("[data-text]",e=>{let r=(e=>{if(e.includes("{")){let r=!1,n=e.replace(/\{\s*([\w-]+)\s*\}/g,(e,n)=>((null==t[n]||""===t[n])&&(r=!0),String(t[n]??"")));return r?null:n}return null==t[e]||""===t[e]?null:String(t[e])})(e.getAttribute("data-text"));null!=r&&e.textContent!==r&&(1===e.childNodes.length&&3===e.firstChild.nodeType?e.firstChild.nodeValue=r:e.textContent=r)}),l("[data-show]",e=>e.toggleAttribute("data-folio-off",!o(e.getAttribute("data-show")))),l("[data-hide]",e=>e.toggleAttribute("data-folio-off",o(e.getAttribute("data-hide")))),l("[data-class]",e=>e.getAttribute("data-class").split(",").forEach(t=>{let r=t.indexOf(":");r>0&&e.classList.toggle(t.slice(0,r).trim(),o(t.slice(r+1)))})),l("[data-when]",e=>{let t=e.__folioWhen??{},r={},n={};try{n=JSON.parse(e.getAttribute("data-when"))}catch{}for(let e in n)o(e)&&String(n[e]).split(/;(?![^(]*\))/).forEach(e=>{let t=e.indexOf(":");t>0&&(r[e.slice(0,t).trim().toLowerCase()]=e.slice(t+1).trim())});let i=e.style,a={};for(let e in t)i.getPropertyValue(e)===t[e].out&&(e in r?a[e]=t[e]:t[e].base?i.setProperty(e,t[e].base):i.removeProperty(e));for(let e in r){let t=a[e]?a[e].base:i.getPropertyValue(e);i.setProperty(e,r[e].replace(/\s*!important$/,""),/!important$/.test(r[e])?"important":""),a[e]={base:t,out:i.getPropertyValue(e)}}e.__folioWhen=a}),l("[data-after]",e=>{let t=p&&!e.closest("[data-folio-off]");if(t===h.has(e))return;if(clearTimeout(h.get(e)),!t)return void h.delete(e);let[r,n]=u(e.getAttribute("data-after"));h.set(e,setTimeout(()=>{h.set(e,void 0),m(n)},r))})},f=()=>{d(),r?.(t)},c=e=>{let r=e.match(/^\s*([\w-]+?)\s*(\+=|-=|=)\s*(.*)$/);if(!r)return;let[,i,l,s]=r;n.add(i),"="===l?t[i]=/^\s*![\w-]+\s*$/.test(s)?!o(s.trim().slice(1)):a(s):t[i]=(Number(t[i])||0)+("+="===l?1:-1)*(Number(s)||0)},u=e=>{let t=e.match(/^\s*(\d+)\s*(?:ms)?\s*:([\s\S]*)$/);return t?[Number(t[1]),t[2]]:[1e3,e]},m=e=>{e.split(";").forEach(c),f()},p=!0,h=new Map,g=null,y=e=>{let r=e.target.closest?.("[data-hold],[data-press]");if(!r||e.button>0)return;try{r.setPointerCapture(e.pointerId)}catch{}g={el:r,prev:{...t},done:!1};let n=r.getAttribute("data-press"),i=r.getAttribute("data-hold");if(n&&m(n),i){let[e,t]=u(i),r=g;r.t=setTimeout(()=>{r.done=!0,m(t)},e)}},w=()=>{if(!g)return;let{el:e,prev:r,done:n,t:i}=g;if(g=null,clearTimeout(i),!n){for(let n of(e.getAttribute("data-press")??"").split(";")){let e=n.match(/^\s*([\w-]+?)\s*(\+=|-=|=)/)?.[1];e&&(e in r?t[e]=r[e]:delete t[e])}f()}},b=e=>{let r=e.target.closest?.("[data-bind]");if(!r||"radio"===r.type&&!r.checked)return;let i=r.getAttribute("data-bind");t[i]=s(r),n.add(i),f()},v=e=>{let r=e.target.closest?.("[data-set],[data-toggle]");if(!r)return;let i=r.getAttribute("data-toggle");i&&i.split(/[;,]/).forEach(e=>{e.trim()&&(t[e.trim()]=!o(e),n.add(e.trim()))});let a=r.getAttribute("data-set");a&&a.split(";").forEach(c),f()};return l("[data-state]",e=>{try{let r=JSON.parse(e.getAttribute("data-state"));for(let e in r)i.add(e),e in t&&""!==t[e]||(t[e]=r[e])}catch{}}),l("[data-bind]",e=>{let r=e.getAttribute("data-bind");if(r in t||"radio"===e.type&&!e.checked)return;let n=s(e);""!==n&&(t[r]=n,i.add(r))}),e.addEventListener("input",b),e.addEventListener("change",b),e.addEventListener("click",v),e.addEventListener("pointerdown",y),e.addEventListener("pointerup",w),e.addEventListener("pointercancel",w),d(),{apply:d,play(e){p=e,d()},destroy(){e.removeEventListener("input",b),e.removeEventListener("change",b),e.removeEventListener("click",v),e.removeEventListener("pointerdown",y),e.removeEventListener("pointerup",w),e.removeEventListener("pointercancel",w),h.forEach(e=>clearTimeout(e)),h.clear(),g&&clearTimeout(g.t)}}};
+var st={},api=folioState(document,st,function(s){send({type:'state',state:s})});
+// Ready once its fonts and pictures can be drawn: shown before that, it flashes fallback text and empty images over the
+// canvas copy it replaces. A picture that's slow to come (another site) holds it only a moment: past that, the screen
+// shows without it rather than not at all. On the canvas it takes the place of the frame already drawn there, so its
+// arrival plays finished rather than replaying over it (a flicker); going to it later replays them as usual.
+function ready(){if(CANVAS)document.getAnimations().forEach(function(a){if(a.animationName&&isFinite(a.effect.getTiming().iterations))a.finish()});Promise.race([Promise.all([document.fonts.ready].concat([].map.call(document.images,function(i){return i.decode().catch(function(){})}))),new Promise(function(r){setTimeout(r,700)})]).then(function(){requestAnimationFrame(function(){requestAnimationFrame(function(){send({type:'ready'})})})})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();
+// A sealed screen has a picture cache of its own, empty each time, so it downloads every picture again and a dropped
+// download would stay a broken icon. A picture that fails shows as a grey block and tries again a few times, and once more when back online.
+function missing(i){i.setAttribute('data-folio-missing','');if(i.__retry)return;var n=i.__tries=(i.__tries||0)+1;if(n<4)i.__retry=setTimeout(function(){i.__retry=0;again(i)},1500*n)}
+function again(i){var u=new URL(i.src);u.searchParams.set('_r',String(Date.now()));i.src=u.href}
+document.addEventListener('error',function(e){if(e.target.tagName==='IMG')missing(e.target)},true);
+document.addEventListener('load',function(e){if(e.target.tagName==='IMG')e.target.removeAttribute('data-folio-missing')},true);
+[].forEach.call(document.images,function(i){if(i.complete&&!i.naturalWidth&&i.currentSrc)missing(i)});
+window.addEventListener('online',function(){[].forEach.call(document.querySelectorAll('img[data-folio-missing]'),function(i){i.__tries=0;again(i)})});
+// Loaded ahead out of sight, a screen's timers wait until the player says it's on show.
+api.play(false);
+window.addEventListener('message',function(e){if(e.data&&'__folioPlay' in e.data)api.play(!!e.data.__folioPlay)});
+// A press that changes state is a step Back can undo, like a click.
+document.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('[data-hold],[data-press]');if(t&&!t.closest('[disabled],[aria-disabled=true],.is-disabled,.disabled'))send({type:'step'})},true);
+window.addEventListener('message',function(e){var m=e.data;if(!m||!m.__folioState)return;if(m.replace)for(var k in st)if(!(k in m.state))delete st[k];for(var k in m.state)st[k]=m.state[k];api.apply()});
+function replay(){document.getAnimations().forEach(function(a){if(a.animationName){a.cancel();a.play()}})}
+window.addEventListener('message',function(e){if(e.data&&e.data.__folioShown&&!held.length)replay()});
+send({type:'state',state:st,seed:true});
+})();</script></body></html>

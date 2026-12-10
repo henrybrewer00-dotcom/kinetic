@@ -1,0 +1,275 @@
+[
+  {
+    "slug": "agent-run-stack",
+    "name": "Agent Run Stack",
+    "category": "Data",
+    "width": 640,
+    "height": 600
+  },
+  {
+    "slug": "odometer-pricing-toggle",
+    "name": "Odometer Pricing Toggle",
+    "category": "Buttons",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "hold-to-confirm-button",
+    "name": "Hold-to-Confirm Button",
+    "category": "Buttons",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "otp-code-input",
+    "name": "OTP Code Input",
+    "category": "Inputs",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "morphing-copy-button",
+    "name": "Morphing Copy Button",
+    "category": "Buttons",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "avatar-stack",
+    "name": "Avatar Stack",
+    "category": "Data",
+    "width": 640,
+    "height": 520
+  },
+  {
+    "slug": "password-strength-meter",
+    "name": "Password Strength Meter",
+    "category": "Inputs",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "scrubbable-number-input",
+    "name": "Scrubbable Number Input",
+    "category": "Inputs",
+    "width": 640,
+    "height": 520
+  },
+  {
+    "slug": "expanding-search-bar",
+    "name": "Expanding Search Bar",
+    "category": "Inputs",
+    "width": 640,
+    "height": 520
+  },
+  {
+    "slug": "dynamic-island-notification",
+    "name": "Dynamic Island Notification",
+    "category": "Overlays",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "card-stack-carousel",
+    "name": "Card Stack Carousel",
+    "category": "Navigation",
+    "width": 640,
+    "height": 520
+  },
+  {
+    "slug": "glowing-border-input",
+    "name": "Glowing Border Input",
+    "category": "Inputs",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "toggles-with-personality",
+    "name": "Toggles with Personality",
+    "category": "Buttons",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "accordion-with-morphing-icon",
+    "name": "Accordion with Morphing Icon",
+    "category": "Navigation",
+    "width": 640,
+    "height": 520
+  },
+  {
+    "slug": "file-upload-dropzone",
+    "name": "File Upload Dropzone",
+    "category": "Inputs",
+    "width": 640,
+    "height": 560
+  },
+  {
+    "slug": "date-range-picker",
+    "name": "Date Range Picker",
+    "category": "Inputs",
+    "width": 640,
+    "height": 600
+  },
+  {
+    "slug": "onboarding-checklist",
+    "name": "Onboarding Checklist",
+    "category": "Feedback",
+    "width": 640,
+    "height": 520
+  },
+  {
+    "slug": "empty-state-with-action",
+    "name": "Empty State with Action",
+    "category": "Feedback",
+    "width": 640,
+    "height": 520
+  },
+  {
+    "slug": "settings-save-bar",
+    "name": "Settings Save Bar",
+    "category": "Feedback",
+    "width": 640,
+    "height": 560
+  },
+  {
+    "slug": "multi-select-tag-input",
+    "name": "Multi-select Tag Input",
+    "category": "Inputs",
+    "width": 640,
+    "height": 520
+  },
+  {
+    "slug": "notification-center",
+    "name": "Notification Center",
+    "category": "Overlays",
+    "width": 640,
+    "height": 640
+  },
+  {
+    "slug": "inline-edit-field",
+    "name": "Inline Edit Field",
+    "category": "Inputs",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "invite-teammates-modal",
+    "name": "Invite Teammates Modal",
+    "category": "Overlays",
+    "width": 640,
+    "height": 560
+  },
+  {
+    "slug": "plan-usage-meter",
+    "name": "Plan Usage Meter",
+    "category": "Data",
+    "width": 640,
+    "height": 500
+  },
+  {
+    "slug": "data-table",
+    "name": "Data Table",
+    "category": "Data",
+    "width": 640,
+    "height": 560
+  },
+  {
+    "slug": "avatar-upload-with-crop",
+    "name": "Avatar Upload with Crop",
+    "category": "Inputs",
+    "width": 640,
+    "height": 600
+  },
+  {
+    "slug": "feedback-widget",
+    "name": "Feedback Widget",
+    "category": "Feedback",
+    "width": 640,
+    "height": 580
+  },
+  {
+    "slug": "whats-new-popover",
+    "name": "What's New Popover",
+    "category": "Overlays",
+    "width": 640,
+    "height": 520
+  },
+  {
+    "slug": "keyboard-shortcuts-sheet",
+    "name": "Keyboard Shortcuts Sheet",
+    "category": "Overlays",
+    "width": 640,
+    "height": 560
+  },
+  {
+    "slug": "filter-bar",
+    "name": "Filter Bar",
+    "category": "Navigation",
+    "width": 640,
+    "height": 480
+  },
+  {
+    "slug": "kanban-board",
+    "name": "Kanban Board",
+    "category": "Data",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "event-calendar",
+    "name": "Event Calendar",
+    "category": "Data",
+    "width": 640,
+    "height": 600
+  },
+  {
+    "slug": "roadmap-timeline",
+    "name": "Roadmap Timeline",
+    "category": "Data",
+    "width": 640,
+    "height": 440
+  },
+  {
+    "slug": "activity-feed",
+    "name": "Activity Feed",
+    "category": "Data",
+    "width": 640,
+    "height": 580
+  },
+  {
+    "slug": "product-tour",
+    "name": "Product Tour",
+    "category": "Overlays",
+    "width": 640,
+    "height": 520
+  },
+  {
+    "slug": "skeleton-loader",
+    "name": "Skeleton Loader",
+    "category": "Feedback",
+    "width": 640,
+    "height": 540
+  },
+  {
+    "slug": "feature-request-board",
+    "name": "Feature Request Board",
+    "category": "Data",
+    "width": 640,
+    "height": 640
+  },
+  {
+    "slug": "phone-number-input",
+    "name": "Phone Number Input",
+    "category": "Inputs",
+    "width": 640,
+    "height": 520
+  },
+  {
+    "slug": "file-tree",
+    "name": "File Tree",
+    "category": "Navigation",
+    "width": 640,
+    "height": 600
+  }
+]
