@@ -1,2 +1,61 @@
-# kinetic
-Animated React components you copy into your app, plus an MCP server so your agent can add them.
+<div align="center">
+
+# Kinetic
+
+**39 animated UI components. Each one is a single HTML file.**
+
+[usekinetic.vercel.app](https://usekinetic.vercel.app) · [Browse components](https://usekinetic.vercel.app/components) · [MIT](LICENSE)
+
+<!-- DEMO -->
+
+</div>
+
+## What's inside
+
+- **`components/`**: one `.html` file per component, with its markup, styles and behaviour in that file. Open any of them straight in a browser.
+- **`components/index.json`**: name, category and size of every component.
+- **`src/`**: the Next.js site with the landing page, component browser, docs and sign-in.
+
+## Use a component
+
+- Open the file in [`components/`](components) or on the site, then click **Copy HTML**.
+- Paste it into a page, or drop it in an `<iframe>`. No install, no build step and no account.
+- Want it as React or Vue? Hand the file to your coding agent and ask it to port it.
+
+## Components
+
+| Category | Components |
+| --- | --- |
+| Buttons | [Odometer Pricing Toggle](components/odometer-pricing-toggle.html) · [Hold-to-Confirm Button](components/hold-to-confirm-button.html) · [Morphing Copy Button](components/morphing-copy-button.html) · [Toggles with Personality](components/toggles-with-personality.html) |
+| Inputs | [OTP Code Input](components/otp-code-input.html) · [Password Strength Meter](components/password-strength-meter.html) · [Scrubbable Number Input](components/scrubbable-number-input.html) · [Expanding Search Bar](components/expanding-search-bar.html) · [Glowing Border Input](components/glowing-border-input.html) · [File Upload Dropzone](components/file-upload-dropzone.html) · [Date Range Picker](components/date-range-picker.html) · [Multi-select Tag Input](components/multi-select-tag-input.html) · [Inline Edit Field](components/inline-edit-field.html) · [Avatar Upload with Crop](components/avatar-upload-with-crop.html) · [Phone Number Input](components/phone-number-input.html) |
+| Data | [Agent Run Stack](components/agent-run-stack.html) · [Avatar Stack](components/avatar-stack.html) · [Plan Usage Meter](components/plan-usage-meter.html) · [Data Table](components/data-table.html) · [Kanban Board](components/kanban-board.html) · [Event Calendar](components/event-calendar.html) · [Roadmap Timeline](components/roadmap-timeline.html) · [Activity Feed](components/activity-feed.html) · [Feature Request Board](components/feature-request-board.html) |
+| Overlays | [Dynamic Island Notification](components/dynamic-island-notification.html) · [Notification Center](components/notification-center.html) · [Invite Teammates Modal](components/invite-teammates-modal.html) · [What's New Popover](components/whats-new-popover.html) · [Keyboard Shortcuts Sheet](components/keyboard-shortcuts-sheet.html) · [Product Tour](components/product-tour.html) |
+| Feedback | [Onboarding Checklist](components/onboarding-checklist.html) · [Empty State with Action](components/empty-state-with-action.html) · [Settings Save Bar](components/settings-save-bar.html) · [Feedback Widget](components/feedback-widget.html) · [Skeleton Loader](components/skeleton-loader.html) |
+| Navigation | [Card Stack Carousel](components/card-stack-carousel.html) · [Accordion with Morphing Icon](components/accordion-with-morphing-icon.html) · [Filter Bar](components/filter-bar.html) · [File Tree](components/file-tree.html) |
+
+## Run the site
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
+
+`npm run dev` and `npm run build` copy `components/` into `public/c/` first, so the site serves the same files you see in the repo.
+
+Sign-in is optional, and the site works without it. To turn it on, add these to `.env.local` or to your Vercel project:
+
+| Variable | Where it comes from |
+| --- | --- |
+| `AUTH_SECRET` | Any long random string, e.g. `openssl rand -base64 32` |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google Cloud OAuth client. Redirect URI: `<site>/api/auth/google/callback` |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | GitHub OAuth app. Callback URL: `<site>/api/auth/github/callback` |
+
+## Add a component
+
+1. Design it in [Folio](https://usefolio.sh).
+2. Save the exported HTML as `components/<name>.html`.
+3. Add a line for it to `components/index.json`.
+
+## License
+
+MIT
