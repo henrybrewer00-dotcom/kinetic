@@ -1,25 +1,29 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { Copy, Star, Tick } from "./Icons";
-import { useCopy } from "./CopyButton";
+import { Copy, Tick } from "./Icons";
+import { bySlug, fileUrl } from "@/lib/catalog";
 
-/** Footer of a landing card: name, category, a star counter and "Copy prompt". */
-export function CardFoot({ name, meta, stars, slug }: { name: string; meta: string; stars: number; slug: string }) {
-  const [starred, setStarred] = useState(false);
-  const { ok, copy } = useCopy(`Use the kinetic MCP to add ${slug}`);
+/** Footer of a landing card: name, category, open and copy. */
+export function CardFoot({ slug }: { slug: string }) {
+  const c = bySlug(slug)!;
+  const [ok, setOk] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(await (await fetch(fileUrl(slug))).text());
+      setOk(true);
+      window.setTimeout(() => setOk(false), 1600);
+    } catch {}
+  };
   return (
     <div className="qf">
-      <span className="qn">{name}</span>
-      <span className="qm">{meta}</span>
+      <Link href={`/components/${slug}`} className="qn no-underline text-text hover:underline">{c.name}</Link>
+      <span className="qm">{c.category}</span>
       <span className="flex-1" />
-      <button className={`ib star ${starred ? "on" : ""}`} aria-pressed={starred} onClick={() => setStarred((s) => !s)}>
-        <Star size={16} filled={starred} />
-        {(stars + (starred ? 1 : 0)).toLocaleString("en-US")}
-      </button>
       <button className="ib text-text" onClick={copy}>
         {ok ? <Tick size={16} /> : <Copy size={16} />}
-        {ok ? "Copied" : "Copy prompt"}
+        {ok ? "Copied" : "Copy HTML"}
       </button>
     </div>
   );

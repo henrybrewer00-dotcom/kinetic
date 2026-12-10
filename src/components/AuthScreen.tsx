@@ -43,7 +43,7 @@ export function AuthScreen({ mode }: { mode: "signup" | "signin" }) {
         <div className="fl hidden w-[260px] -rotate-[5deg] p-4 xl:block" style={{ left: "8%", top: "12%" }}>
           <div className="flex items-center justify-between"><span className="text-[14px] font-medium">Hold to confirm</span><span className="text-danger"><Heart size={18} filled /></span></div>
           <div className="relative mt-3.5 flex h-10 items-center justify-center overflow-hidden rounded-xl bg-[#1a1a1a] text-[13px] font-medium text-white"><span className="absolute inset-y-0 left-0 w-[58%] bg-danger" /><span className="relative">Keep holding…</span></div>
-          <div className="mt-2.5 text-[12px] text-text-3">Buttons · 2,184 stars</div>
+          <div className="mt-2.5 text-[12px] text-text-3">Buttons</div>
         </div>
         <div className="fl hidden w-[280px] rotate-[4deg] px-4 py-3.5 xl:block" style={{ right: "8%", top: "10%" }}>
           <div className="flex items-center gap-2 text-[13px] text-text-2"><span className="text-accent"><Tick size={18} /></span>Copied for Claude Code</div>
@@ -66,7 +66,7 @@ export function AuthScreen({ mode }: { mode: "signup" | "signin" }) {
         <div className="relative flex w-full max-w-[440px] flex-col rounded-[32px] bg-white p-6 shadow-[0_1px_2px_rgba(10,40,90,.08),0_12px_32px_-12px_rgba(10,40,90,.2)] sm:p-10">
           <h1 className="disp text-balance text-[30px] font-medium leading-[1.15] tracking-[-0.025em]">{signin ? "Welcome back" : "Save the ones you like"}</h1>
           <p className="mt-2.5 text-[15px] leading-[1.5] text-text-2">
-            {signin ? "Sign in to pick up your stars and favourites where you left them." : "Every component is free to copy without an account. Sign in to keep your stars and favourites."}
+            {signin ? "Sign in to see the components you saved." : "Every component is free to copy without an account. Sign in to save the ones you like."}
           </p>
           {error && <p role="alert" className="mt-4 rounded-xl bg-danger-soft px-3 py-2 text-[13px] text-danger">{error}</p>}
           <div className="mt-7 flex flex-col gap-2.5">
@@ -94,7 +94,7 @@ export function AuthScreen({ mode }: { mode: "signup" | "signin" }) {
           </div>
           <div className="tm-b">
             <h3>The components are yours</h3><p>Every component is MIT licensed. Use it in personal and commercial work, change it and ship it. Keeping the licence notice in the file is all we ask.</p>
-            <h3>Your account</h3><p>An account only stores your stars, favourites and agent setup. We get your name, email and photo from GitHub or Google and nothing else. We never post on your behalf or read your repositories.</p>
+            <h3>Your account</h3><p>An account only stores the components you save. We get your name, email and photo from GitHub or Google and nothing else. We never post on your behalf or read your repositories.</p>
             <h3>The MCP server</h3><p>The server runs on your machine. It reads your Tailwind config and path aliases to place files, and sends nothing about your code to us.</p>
             <h3>Deleting your data</h3><p>Delete your account from settings at any time and everything tied to it goes within 30 days.</p>
             <h3>No warranty</h3><p>Kinetic is provided as is. Test components in your own app before you rely on them.</p>
