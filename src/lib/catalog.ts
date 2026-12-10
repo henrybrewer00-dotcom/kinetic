@@ -7,7 +7,8 @@ export const CATALOG: ComponentEntry[] = index;
 
 export const COMPONENT_COUNT = CATALOG.length;
 
-export const CATEGORIES = ["Buttons", "Inputs", "Data", "Overlays", "Feedback", "Navigation"] as const;
+/** Category order follows components/index.json. */
+export const CATEGORIES: string[] = [...new Set(CATALOG.map((c) => c.category))];
 
 export const countIn = (cat: string) => CATALOG.filter((c) => c.category === cat).length;
 
