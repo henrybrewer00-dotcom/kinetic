@@ -1,0 +1,57 @@
+/** Small static previews shared by the landing "New this week" grid and the library cards. */
+export function InviteMini() {
+  return (
+    <div className="mini w-[232px] max-w-full p-3.5">
+      <div className="text-[14px] font-semibold">Invite to Acme</div>
+      <div className="mt-2.5 flex flex-wrap gap-1.5">
+        {["maya@acme.co", "jon@acme.co", "priya@"].map((e) => (
+          <span key={e} className="inline-flex h-7 items-center rounded-full bg-surface-2 px-2.5 text-[12px]">{e}</span>
+        ))}
+      </div>
+      <div className="mbtn mt-3">Send 3 invites</div>
+    </div>
+  );
+}
+
+export function UsageMini() {
+  const bars: [number, string][] = [[30, ""], [42, ""], [38, ""], [55, ""], [48, ""], [62, ""], [58, ""], [70, ""], [74, "p"], [80, "p"], [90, "r"], [96, "r"]];
+  return (
+    <div className="mini w-[232px] max-w-full p-3.5">
+      <div className="flex items-baseline justify-between"><span className="text-[12px] text-text-2">API calls</span><span className="text-[12px] text-danger">Limit Jun 24</span></div>
+      <div className="mt-0.5 text-[22px] font-semibold tabular-nums tracking-[-0.02em]">7,842 <span className="text-[13px] font-normal text-text-3">/ 10k</span></div>
+      <div className="bars mt-2.5">{bars.map(([h, c], i) => <i key={i} className={c} style={{ height: `${h}%` }} />)}</div>
+    </div>
+  );
+}
+
+export function FeedbackMini() {
+  return (
+    <div className="mini w-[232px] max-w-full p-3.5">
+      <div className="text-[14px] font-semibold">How was the export?</div>
+      <div className="rate mt-3">
+        {[0, 1, 2, 3].map((i) => (
+          <span key={i} className={i === 2 ? "on" : ""} aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 22.75C17.9371 22.75 22.75 17.9371 22.75 12C22.75 6.06294 17.9371 1.25 12 1.25C6.06294 1.25 1.25 6.06294 1.25 12C1.25 17.9371 6.06294 22.75 12 22.75ZM8.375 10.25C7.83479 10.25 7.54739 9.83182 7.43945 9.61621C7.3093 9.3559 7.25 9.04829 7.25 8.75C7.25 8.45171 7.3093 8.1441 7.43945 7.88379C7.54739 7.66817 7.83479 7.25 8.375 7.25C8.91521 7.25 9.20261 7.66818 9.31055 7.88379C9.4407 8.1441 9.5 8.4517 9.5 8.75C9.5 9.04829 9.4407 9.3559 9.31055 9.61621C9.20261 9.83182 8.91522 10.25 8.375 10.25ZM15.625 10.25C15.0848 10.25 14.7974 9.83182 14.6895 9.61621C14.5593 9.3559 14.5 9.04829 14.5 8.75C14.5 8.45171 14.5593 8.1441 14.6895 7.88379C14.7974 7.66817 15.0848 7.25 15.625 7.25C16.1652 7.25 16.4526 7.66818 16.5605 7.88379C16.6907 8.1441 16.75 8.4517 16.75 8.75C16.75 9.04829 16.6907 9.3559 16.5605 9.61621C16.4526 9.83182 16.1652 10.25 15.625 10.25ZM12 18C10.0366 17.9999 8.29302 17.0556 7.2002 15.6006C6.86877 15.159 6.95792 14.5318 7.39941 14.2002C7.84095 13.8686 8.46811 13.958 8.7998 14.3994C9.53117 15.3731 10.6923 15.9999 12 16C13.3078 16 14.4688 15.3732 15.2002 14.3994C15.5318 13.9579 16.159 13.8688 16.6006 14.2002C17.0422 14.5318 17.1314 15.159 16.7998 15.6006C15.707 17.0557 13.9635 18 12 18Z" fill="currentColor" />
+            </svg>
+          </span>
+        ))}
+      </div>
+      <div className="mt-3 flex h-[34px] items-center rounded-[10px] border border-border-strong px-2.5 text-[12px] text-text-3">Anything we could do better?</div>
+    </div>
+  );
+}
+
+export function FileTreeMini() {
+  const rows: [string, number, boolean][] = [["components", 8, false], ["ui", 28, false], ["hold-to-confirm.tsx", 48, true], ["otp-input.tsx", 48, false], ["odometer.tsx", 48, false]];
+  return (
+    <div className="mini w-[232px] max-w-full p-2 text-[13px]">
+      {rows.map(([n, pl, on]) => (
+        <div key={n} className={`flex h-[30px] items-center gap-2 rounded-lg pr-2 ${on ? "bg-accent-soft text-accent" : "text-text-2"}`} style={{ paddingLeft: pl }}>
+          <span className="h-3 w-3 rounded-[3px] bg-current opacity-60" />
+          {n}
+        </div>
+      ))}
+    </div>
+  );
+}
