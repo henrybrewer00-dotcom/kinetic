@@ -9,6 +9,7 @@ import { Code } from "@/components/Code";
 import { HoldToConfirm } from "@/components/HoldToConfirm";
 import { Github, Search } from "@/components/Icons";
 import { LINKS } from "@/lib/links";
+import { COMPONENT_COUNT, CATEGORIES, countIn } from "@/lib/catalog";
 
 type Doc = "intro" | "install" | "theming" | "a11y";
 
@@ -19,7 +20,7 @@ const TOC: Record<Doc, [string, string][]> = {
   a11y: [["sec-support", "What’s covered"], ["sec-testing", "How we test"]],
 };
 
-const CATS = [["Buttons", 4], ["Inputs", 12], ["Data", 9], ["Overlays", 6], ["Feedback", 4], ["Navigation", 4]] as const;
+const CATS = CATEGORIES.map((c) => [c, countIn(c)] as const);
 
 const Block = ({ src, copy }: { src: string; copy?: string }) => (
   <div className="cb">
@@ -124,7 +125,7 @@ export default function DocsPage() {
           {doc === "intro" && (
             <>
               <Eyebrow /><H1>Introduction</H1>
-              <Lead>Kinetic is 39 animated React components you copy into your project, one file each. They’re free, MIT licensed and built on Tailwind and Motion, so they read like code you wrote yourself.</Lead>
+              <Lead>Kinetic is {COMPONENT_COUNT} animated React components you copy into your project, one file each. They’re free, MIT licensed and built on Tailwind and Motion, so they read like code you wrote yourself.</Lead>
               <h2 id="sec-what">What you get</h2>
               <div className="mt-3.5 border-t border-border">
                 {[["One file per component", "No package to update and no wrapper API to learn. Change anything."], ["Motion that means something", "Holds fill, prices roll and buttons morph to show what just happened."], ["An MCP server", "Claude Code, Cursor, Codex and Zed can search and add components for you."], ["Your theme", "Components read your Tailwind colours and radii instead of bringing their own."]].map(([a, b]) => (
