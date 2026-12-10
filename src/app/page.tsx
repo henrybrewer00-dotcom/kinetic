@@ -7,7 +7,6 @@ import { ComponentFrame } from "@/components/ComponentFrame";
 import { ArrowRight, ClaudeMark, CursorMark, Github, Tick } from "@/components/Icons";
 import { LINKS } from "@/lib/links";
 import { COMPONENT_COUNT, bySlug } from "@/lib/catalog";
-import { GithubStars } from "@/components/GithubStars";
 
 const NEW_CARDS = ["invite-teammates-modal", "plan-usage-meter", "feedback-widget", "file-tree"];
 
@@ -23,7 +22,7 @@ export default function Landing() {
         <SiteNav />
         <section className="flex flex-col items-center px-6 pb-12 pt-12 text-center md:pt-20">
           <h1 className="disp max-w-[820px] text-balance text-[40px] font-medium leading-[1.04] text-white md:text-[64px]">
-            Animated React components, free and open source
+            Animated UI components, free and open source
           </h1>
           <p className="mt-[22px] max-w-[660px] text-balance text-[17px] leading-[1.5] text-white/90 md:text-[19px]">
             {COMPONENT_COUNT} components you copy into your app and change however you like. A free MCP server lets Claude Code and Cursor add them for you.
@@ -133,17 +132,16 @@ export default function Landing() {
         className="mt-6 flex flex-col items-center px-6 pb-32 pt-24 text-center text-white md:h-[740px] md:pt-[290px]"
         style={{
           background:
-            "linear-gradient(180deg,#fff 0,#fff 40px,rgba(255,255,255,.9) 100px,rgba(255,255,255,.6) 170px,rgba(255,255,255,.28) 240px,rgba(255,255,255,.08) 300px,rgba(255,255,255,0) 340px) top / 100% 100% no-repeat, linear-gradient(0deg,rgba(255,255,255,.75) 0,rgba(255,255,255,0) 90px) bottom / 100% 100% no-repeat, #fff var(--sky-img) center bottom / auto 100% no-repeat",
+            "linear-gradient(180deg,#fff 0,#fff 40px,rgba(255,255,255,.9) 100px,rgba(255,255,255,.6) 170px,rgba(255,255,255,.28) 240px,rgba(255,255,255,.08) 300px,rgba(255,255,255,0) 340px) top / 100% 100% no-repeat, linear-gradient(0deg,rgba(255,255,255,.75) 0,rgba(255,255,255,0) 90px) bottom / 100% 100% no-repeat, linear-gradient(0deg,rgba(20,50,110,.42),rgba(20,50,110,.42)), #5b8fd6 var(--sky-img) center bottom / cover no-repeat",
         }}
       >
         <h2 className="disp max-w-[720px] text-balance text-[34px] font-medium leading-[1.05] md:text-[48px]">Start with one component. Keep the ones you like.</h2>
         <p className="mt-3.5 text-[18px] text-white/90">Free, and no account needed to copy. Sign in only to save the ones you like.</p>
         <div className="mt-7 flex flex-wrap justify-center gap-2.5">
           <Link href="/components" className="gb">Browse components</Link>
-          <a className="sb !bg-white" href={LINKS.github} target="_blank" rel="noreferrer" title="Star Kinetic on GitHub">
+          <a className="sb !bg-white" href={LINKS.github} target="_blank" rel="noreferrer" title="Kinetic on GitHub">
             <Github size={18} />
-            Star on GitHub
-            <GithubStars className="font-normal tabular-nums text-text-3" />
+            View on GitHub
           </a>
         </div>
       </section>
