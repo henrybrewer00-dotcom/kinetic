@@ -15,7 +15,7 @@
   --danger-soft: #fdeceb;
   --success: #1a9d4b;
   --success-soft: #e6f6ec;
-  --sky-img: url(https://mqcwufhoijppprrjzryi.supabase.co/storage/v1/object/public/images/BwB5HoMM5V/6f386764b4b1757048fe78e5404ac0ac04055079daff2565a6294c8a72aef988.webp);
+  --sky-img: url(/sky.webp);
 }
 
 @theme inline {

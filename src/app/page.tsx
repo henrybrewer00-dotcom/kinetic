@@ -7,7 +7,9 @@ import { HoldToConfirm } from "@/components/HoldToConfirm";
 import { OdometerPricing, OtpInput, ToggleTiles } from "@/components/Demos";
 import { FeedbackMini, FileTreeMini, InviteMini, UsageMini } from "@/components/Previews";
 import { ArrowRight, ClaudeMark, CursorMark, Github, Tick } from "@/components/Icons";
-import { LINKS, STARS } from "@/lib/links";
+import { LINKS } from "@/lib/links";
+import { COMPONENT_COUNT } from "@/lib/catalog";
+import { GithubStars } from "@/components/GithubStars";
 
 const NEW_CARDS = [
   { name: "Invite modal", cat: "Overlays", stars: 412, Preview: InviteMini },
@@ -26,7 +28,7 @@ export default function Landing() {
             Animated React components, free and open source
           </h1>
           <p className="mt-[22px] max-w-[660px] text-balance text-[17px] leading-[1.5] text-white/90 md:text-[19px]">
-            39 components you copy into your app and change however you like. A free MCP server lets Claude Code and Cursor add them for you.
+            {COMPONENT_COUNT} components you copy into your app and change however you like. A free MCP server lets Claude Code and Cursor add them for you.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-2.5">
             <Link href="/components" className="gb">Browse components</Link>
@@ -115,7 +117,7 @@ export default function Landing() {
             <p className="mt-2 text-[16px] text-text-2">Four components shipped since Monday</p>
           </div>
           <Link href="/components" className="flex items-center gap-1.5 whitespace-nowrap text-[15px] text-text no-underline">
-            See all 39 <ArrowRight />
+            See all {COMPONENT_COUNT} <ArrowRight />
           </Link>
         </div>
         <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -140,13 +142,13 @@ export default function Landing() {
         }}
       >
         <h2 className="disp max-w-[720px] text-balance text-[34px] font-medium leading-[1.05] md:text-[48px]">Start with one component. Keep the ones you like.</h2>
-        <p className="mt-3.5 text-[18px] text-white/90">Free forever. Sign in to star, save favourites and copy prompts.</p>
+        <p className="mt-3.5 text-[18px] text-white/90">Free, with no account needed to copy. Sign in only to keep your stars and favourites.</p>
         <div className="mt-7 flex flex-wrap justify-center gap-2.5">
-          <Link href="/signup" className="gb">Get started free</Link>
+          <Link href="/components" className="gb">Browse components</Link>
           <a className="sb !bg-white" href={LINKS.github} target="_blank" rel="noreferrer" title="Star Kinetic on GitHub">
             <Github size={18} />
             Star on GitHub
-            <span className="font-normal tabular-nums text-text-3">{STARS}</span>
+            <GithubStars className="font-normal tabular-nums text-text-3" />
           </a>
         </div>
       </section>
