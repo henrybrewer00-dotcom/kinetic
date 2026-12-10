@@ -1,8 +1,8 @@
-// TODO: replace with the real Kinetic URLs.
+export const REPO = "henrybrewer00-dotcom/kinetic";
+
 export const LINKS = {
-  github: "https://github.com/kinetic-ui/kinetic",
-  githubEdit: "https://github.com/kinetic-ui/kinetic/edit/main/docs",
-  discord: "https://discord.gg/kinetic",
-  x: "https://x.com/kinetic",
+  github: `https://github.com/${REPO}`,
+  githubEdit: `https://github.com/${REPO}/edit/main/src/app/docs/page.tsx`,
+  releases: `https://github.com/${REPO}/releases`,
+  request: `https://github.com/${REPO}/issues/new?labels=component-request&title=Component%20request%3A%20`,
 };
-export const STARS = "12.4k";
