@@ -6,7 +6,7 @@
 
 [usekinetic.vercel.app](https://usekinetic.vercel.app) · [Browse components](https://usekinetic.vercel.app/components) · [MIT](LICENSE)
 
-<!-- DEMO -->
+![Kinetic demo](docs/demo.gif)
 
 </div>
 
