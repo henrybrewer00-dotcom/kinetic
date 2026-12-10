@@ -175,6 +175,25 @@ export function CatIcon({ cat }: { cat: string }) {
           <rect x="7.7" y="7.7" width="5" height="5" rx="1.5" opacity=".4" />
         </svg>
       );
+    case "Backgrounds":
+      return (
+        <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <rect x="1.2" y="1.2" width="11.6" height="11.6" rx="2.6" stroke="currentColor" strokeWidth="1.4" />
+          <path d="M1.8 9.6c2-2.2 3.6-2.6 5.2-1.2s3.2 1.1 5.2-1.4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+      );
+    case "Text":
+      return (
+        <svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+          <path d="M2 2.2h10v2.2h-1.4l-.3-.8H7.9v7.2l1.2.3V12.4H4.9v-1.3l1.2-.3V3.6H3.7l-.3.8H2Z" />
+        </svg>
+      );
+    case "Effects":
+      return (
+        <svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+          <path d="M7 .8l1.5 4.1 4.2 1.6-4.2 1.6L7 12.2 5.5 8.1 1.3 6.5l4.2-1.6Z" />
+        </svg>
+      );
     case "Buttons":
       return (
         <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
