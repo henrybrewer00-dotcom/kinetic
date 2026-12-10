@@ -5,6 +5,7 @@ import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CopyButton } from "@/components/CopyButton";
 import { Code } from "@/components/Code";
+import { COMPONENT_COUNT } from "@/lib/catalog";
 import { ClaudeMark, CursorMark, Info, Plus } from "@/components/Icons";
 
 const AGENTS = [
@@ -51,7 +52,7 @@ const TOOLS = [
   { id: "get", name: "kinetic.get", desc: "Source, props and dependencies", req: 'kinetic.get({ slug: "hold-to-confirm" })', res: '{\n  file: "hold-to-confirm.tsx", lines: 142,\n  props: ["duration", "onConfirm", "label", "holdingLabel"],\n  deps: ["motion@11"]\n}' },
   { id: "add", name: "kinetic.add", desc: "Write the file into your project", req: 'kinetic.add({ slug: "hold-to-confirm", dir: "components/ui" })', res: '{\n  written: "components/ui/hold-to-confirm.tsx",\n  installed: ["motion@11.3.2"],\n  import: "@/components/ui/hold-to-confirm"\n}' },
   { id: "theme", name: "kinetic.theme", desc: "Read your Tailwind colours and radii", req: 'kinetic.theme({ root: "." })', res: '{\n  config: "tailwind.config.ts",\n  colors: { primary: "#0f766e", destructive: "#dc2626" },\n  radius: "0.75rem", alias: "@/"\n}' },
-  { id: "list", name: "kinetic.list", desc: "Every category and what’s new", req: 'kinetic.list({ since: "7d" })', res: '{\n  total: 39,\n  new: ["invite-modal", "usage-meter", "feedback-widget", "file-tree"]\n}' },
+  { id: "list", name: "kinetic.list", desc: "Every category and what’s new", req: 'kinetic.list({ since: "7d" })', res: '{\n  total: 7,\n  new: ["invite-modal", "usage-meter", "feedback-widget", "file-tree"]\n}' },
 ];
 
 const FAQ = [
@@ -74,7 +75,7 @@ export default function McpPage() {
         <SiteNav />
         <div className="flex flex-col items-center px-4 pt-12 text-center md:pt-[72px]">
           <h1 className="disp max-w-[760px] text-balance text-[38px] font-medium leading-[1.05] text-white md:text-[56px]">Your agent already knows every component</h1>
-          <p className="mt-5 max-w-[600px] text-balance text-[17px] leading-[1.5] text-white/90 md:text-[19px]">Kinetic MCP gives your coding agent search, source and setup for all 39 components. It runs on your machine and costs nothing.</p>
+          <p className="mt-5 max-w-[600px] text-balance text-[17px] leading-[1.5] text-white/90 md:text-[19px]">Kinetic MCP gives your coding agent search, source and setup for all {COMPONENT_COUNT} components. It runs on your machine and costs nothing.</p>
           <div className="relative z-[1] mb-[72px] mt-12 w-full max-w-[760px] rounded-[28px] border border-white/80 bg-white p-2 text-left shadow-[0_1px_2px_rgba(10,40,90,.06),0_10px_24px_-12px_rgba(10,40,90,.18)]">
             <div className="ag-seg" role="tablist">
               <div className="ag-ind" style={{ transform: `translateX(${agIdx * 100}%)` }} />
