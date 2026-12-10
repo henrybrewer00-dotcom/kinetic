@@ -52,7 +52,7 @@ const TOOLS = [
   { id: "get", name: "kinetic.get", desc: "Source, props and dependencies", req: 'kinetic.get({ slug: "hold-to-confirm" })', res: '{\n  file: "hold-to-confirm.tsx", lines: 142,\n  props: ["duration", "onConfirm", "label", "holdingLabel"],\n  deps: ["motion@11"]\n}' },
   { id: "add", name: "kinetic.add", desc: "Write the file into your project", req: 'kinetic.add({ slug: "hold-to-confirm", dir: "components/ui" })', res: '{\n  written: "components/ui/hold-to-confirm.tsx",\n  installed: ["motion@11.3.2"],\n  import: "@/components/ui/hold-to-confirm"\n}' },
   { id: "theme", name: "kinetic.theme", desc: "Read your Tailwind colours and radii", req: 'kinetic.theme({ root: "." })', res: '{\n  config: "tailwind.config.ts",\n  colors: { primary: "#0f766e", destructive: "#dc2626" },\n  radius: "0.75rem", alias: "@/"\n}' },
-  { id: "list", name: "kinetic.list", desc: "Every category and what’s new", req: 'kinetic.list({ since: "7d" })', res: '{\n  total: 39,\n  new: ["invite-modal", "usage-meter", "feedback-widget", "file-tree"]\n}' },
+  { id: "list", name: "kinetic.list", desc: "Every category and what’s new", req: 'kinetic.list({ since: "7d" })', res: '{\n  total: 51,\n  new: ["aurora-background", "border-beam", "scramble-text", "tilt-card"]\n}' },
 ];
 
 const FAQ = [
