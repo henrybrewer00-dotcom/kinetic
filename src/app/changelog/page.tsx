@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
-import { HoldToConfirm } from "@/components/HoldToConfirm";
+import { ComponentFrame } from "@/components/ComponentFrame";
+import { bySlug } from "@/lib/catalog";
 import { Github } from "@/components/Icons";
 import { LINKS } from "@/lib/links";
 
@@ -75,7 +76,7 @@ export default function ChangelogPage() {
             <h2>Hold to confirm can undo</h2>
             <p>Once the hold completes, the button steps aside and leaves an Undo behind for five seconds. Hold it below to try.</p>
             <div className="mt-6 h-[180px] rounded-[20px] border border-border p-1.5">
-              <div className="flex h-full items-center justify-center rounded-[15px] bg-[#eef4ff]"><HoldToConfirm /></div>
+              <ComponentFrame entry={bySlug("hold-to-confirm-button")!} className="h-full rounded-[15px]" interactive={false} />
             </div>
           </div>
         </div>
