@@ -7,7 +7,7 @@ import { useSession } from "./SessionProvider";
 import { ComponentFrame } from "./ComponentFrame";
 import { CATALOG, CATEGORIES, COMPONENT_COUNT, fileUrl, type ComponentEntry } from "@/lib/catalog";
 import { LINKS } from "@/lib/links";
-import { Copy, Heart, Logo, Logout, Search, Tick, User } from "./Icons";
+import { Copy, Heart, Logout, Search, Tick, User } from "./Icons";
 
 const folder = (c: string) => c.toLowerCase();
 
@@ -94,10 +94,13 @@ export function Library({ slug }: { slug?: string }) {
   );
 
   return (
-    <div className="flex h-svh overflow-hidden bg-white">
+    <div className="flex h-svh flex-col overflow-hidden bg-white">
+      <div className="sky flex-none" style={{ backgroundPosition: "center -60px" }}>
+        <SiteNav className="!h-[60px] !px-5" />
+      </div>
+      <div className="flex min-h-0 flex-1">
       <aside className="hidden w-[272px] flex-none flex-col border-r border-border md:flex">
-        <Link href="/" className="flex h-[60px] flex-none items-center gap-[9px] px-5 text-text no-underline"><Logo size={22} /><span className="disp text-[17px] font-semibold leading-none">kinetic</span></Link>
-        <label className="mx-3 mb-2 flex h-9 flex-none items-center gap-2 rounded-[10px] bg-surface-2 px-3 text-text-3">
+        <label className="mx-3 mb-2 mt-3 flex h-9 flex-none items-center gap-2 rounded-[10px] bg-surface-2 px-3 text-text-3">
           <Search size={16} />
           <input ref={search} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter files" aria-label="Filter components" className="min-w-0 flex-1 border-0 bg-transparent text-[14px] text-text outline-none" />
           <span className="kc">⌘K</span>
@@ -140,19 +143,18 @@ export function Library({ slug }: { slug?: string }) {
               <button className="acc-out" aria-label="Sign out" title="Sign out" onClick={signOut}><Logout /></button>
             </div>
           ) : (
-            <Link href="/signin" className="lib-signin">
-              <User />
-              <span className="flex-1">Sign in to save components</span>
-            </Link>
+            <div className="rounded-xl bg-surface-2 p-3">
+              <div className="text-[13px] font-semibold leading-[1.3]">Sign in is optional</div>
+              <p className="mt-0.5 text-[12.5px] leading-[1.4] text-text-2">Copy anything without an account. Sign in to save favourites.</p>
+              <Link href="/signin" className="lib-btn mt-2.5 !flex !h-9 w-full justify-center !bg-white">Sign in</Link>
+            </div>
           )}
         </div>
       </aside>
 
-      <main className="flex min-w-0 flex-1 flex-col">
-        <div className="sky flex-none" style={{ backgroundPosition: "center -60px" }}>
-          <SiteNav minimal className="!h-[60px] !px-5" />
-        </div>
-        <div className="flex flex-none flex-wrap items-center gap-3 border-b border-border px-5 py-3.5 md:px-7">
+      <main className="flex min-w-0 flex-1 flex-col bg-surface-2/40 p-3 md:p-5">
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-white">
+        <div className="flex flex-none flex-wrap items-center gap-3 border-b border-border px-5 py-3">
           <div className="min-w-0 flex-1">
             <div className="mono text-[12px] text-text-3">components/{folder(current.category)}/</div>
             <h1 className="truncate text-[20px] font-semibold leading-[1.25] tracking-[-0.015em]">{current.name}</h1>
@@ -165,8 +167,9 @@ export function Library({ slug }: { slug?: string }) {
             {copied ? <Tick size={16} /> : <Copy size={16} />}{copied ? "Copied" : "Copy HTML"}
           </button>
         </div>
-        <div className="lib-stage min-h-0 flex-1 overflow-auto p-4 md:p-8">
+        <div className="min-h-0 flex-1 overflow-auto">
           <ComponentFrame entry={current} className="h-full min-h-[320px] w-full" />
+        </div>
         </div>
         {/* phone: simple picker */}
         <div className="flex-none border-t border-border p-3 md:hidden">
@@ -177,6 +180,7 @@ export function Library({ slug }: { slug?: string }) {
           </select>
         </div>
       </main>
+      </div>
       <div className={`toast ${toast ? "on" : ""}`} role="status"><Tick size={18} />{toast}</div>
     </div>
   );
