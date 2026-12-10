@@ -48,16 +48,16 @@ const AGENTS = [
 ];
 
 const TOOLS = [
-  { id: "search", name: "kinetic.search", desc: "Find components by what they do", req: 'kinetic.search({ query: "confirm destructive", limit: 3 })', res: '[\n  { slug: "hold-to-confirm", category: "buttons", stars: 2184 },\n  { slug: "undo-toast", category: "feedback", stars: 941 },\n  { slug: "confirm-dialog", category: "overlays", stars: 702 }\n]' },
+  { id: "search", name: "kinetic.search", desc: "Find components by what they do", req: 'kinetic.search({ query: "confirm destructive", limit: 3 })', res: '[\n  { slug: "hold-to-confirm", category: "buttons" },\n  { slug: "undo-toast", category: "feedback" },\n  { slug: "confirm-dialog", category: "overlays" }\n]' },
   { id: "get", name: "kinetic.get", desc: "Source, props and dependencies", req: 'kinetic.get({ slug: "hold-to-confirm" })', res: '{\n  file: "hold-to-confirm.tsx", lines: 142,\n  props: ["duration", "onConfirm", "label", "holdingLabel"],\n  deps: ["motion@11"]\n}' },
   { id: "add", name: "kinetic.add", desc: "Write the file into your project", req: 'kinetic.add({ slug: "hold-to-confirm", dir: "components/ui" })', res: '{\n  written: "components/ui/hold-to-confirm.tsx",\n  installed: ["motion@11.3.2"],\n  import: "@/components/ui/hold-to-confirm"\n}' },
   { id: "theme", name: "kinetic.theme", desc: "Read your Tailwind colours and radii", req: 'kinetic.theme({ root: "." })', res: '{\n  config: "tailwind.config.ts",\n  colors: { primary: "#0f766e", destructive: "#dc2626" },\n  radius: "0.75rem", alias: "@/"\n}' },
-  { id: "list", name: "kinetic.list", desc: "Every category and what’s new", req: 'kinetic.list({ since: "7d" })', res: '{\n  total: 7,\n  new: ["invite-modal", "usage-meter", "feedback-widget", "file-tree"]\n}' },
+  { id: "list", name: "kinetic.list", desc: "Every category and what’s new", req: 'kinetic.list({ since: "7d" })', res: '{\n  total: 39,\n  new: ["invite-modal", "usage-meter", "feedback-widget", "file-tree"]\n}' },
 ];
 
 const FAQ = [
   ["Does it send my code anywhere?", "No. The server runs locally through npx and only reads your Tailwind config and path aliases. Component source comes from the public registry."],
-  ["Do I need an account?", "Not for the MCP. An account only keeps your stars and favourites in sync across machines."],
+  ["Do I need an account?", "Not for the MCP. An account only keeps the components you save."],
   ["What if I don’t use Tailwind?", "The agent gets plain CSS variables instead and maps them to your styles. It works, you just do a little more review."],
   ["How do I update a component?", "Ask your agent to update it. kinetic.get returns the latest version and the agent merges it with your edits."],
 ];
