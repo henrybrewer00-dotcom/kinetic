@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CopyButton } from "@/components/CopyButton";
@@ -17,7 +17,7 @@ const TOC: Record<Doc, [string, string][]> = {
   install: [["sec-mcp", "Connect the MCP"], ["sec-cli", "Add with the CLI"], ["sec-use", "Use it"], ["sec-props", "Props"]],
   intro: [["sec-what", "What you get"], ["sec-req", "Requirements"]],
   theming: [["sec-tokens", "Set your tokens"], ["sec-theme-mcp", "Let your agent read it"], ["sec-dark", "Dark mode"]],
-  a11y: [["sec-support", "What’s covered"], ["sec-testing", "How we test"]],
+  a11y: [["sec-support", "What’s covered"], ["sec-testing", "Found a gap?"]],
 };
 
 const CATS = CATEGORIES.map((c) => [c, countIn(c)] as const);
@@ -39,6 +39,52 @@ export default function DocsPage() {
   const go = (d: Doc) => { setDoc(d); setTocOn(null); window.scrollTo({ top: 0, behavior: "smooth" }); };
   const toc = TOC[doc];
   const activeToc = tocOn ?? toc[0][0];
+  const lockUntil = useRef(0);
+  const tocBox = useRef<HTMLDivElement>(null);
+  const [bar, setBar] = useState({ top: 0, height: 0 });
+  const [progress, setProgress] = useState(0);
+
+  // follow the reader: the section whose heading has passed the top third of the screen is "current"
+  useEffect(() => {
+    const onScroll = () => {
+      const ids = TOC[doc].map(([id]) => id);
+      const line = window.innerHeight * 0.32;
+      let current = ids[0];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atEnd) current = ids[ids.length - 1];
+      if (Date.now() > lockUntil.current) setTocOn(current);
+      const art = document.querySelector("article.ar");
+      if (art) {
+        const r = art.getBoundingClientRect();
+        setProgress(Math.min(1, Math.max(0, (line - r.top) / Math.max(1, r.height - line))));
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
+  }, [doc]);
+
+  // slide the marker to the active link
+  useEffect(() => {
+    const a = tocBox.current?.querySelector<HTMLElement>(`a[data-id="${activeToc}"]`);
+    if (a) setBar({ top: a.offsetTop, height: a.offsetHeight });
+  }, [activeToc, doc]);
+
+  // light up numbered steps up to the current one
+  useEffect(() => {
+    const idx = toc.findIndex(([id]) => id === activeToc);
+    toc.forEach(([id], i) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle("done", i < idx);
+      el.classList.toggle("now", i === idx);
+    });
+  }, [activeToc, toc]);
 
   const Pager = ({ prev, next }: { prev?: [Doc, string]; next?: [Doc | "library", string] }) => (
     <div className="pager">
@@ -84,9 +130,9 @@ export default function DocsPage() {
           <Link className="dn" href="/mcp">MCP server</Link>
           {navItem("theming", "Theming")}
           {navItem("a11y", "Accessibility")}
-          <div className="dn-h mt-7">Components</div>
+          <div className="dn-h" style={{ marginTop: 28 }}>Components</div>
           {CATS.map(([c, n]) => (
-            <Link key={c} className="dn" href={`/components/${CATALOG.find((x) => x.category === c)?.slug ?? ""}`}>{c}<span className="n">{n}</span></Link>
+            <Link key={c} className="dn" href={`/components?c=${c.toLowerCase()}`}>{c}<span className="n">{n}</span></Link>
           ))}
         </aside>
 
@@ -104,7 +150,7 @@ export default function DocsPage() {
               <div className="st-n" id="sec-use"><i>3</i><h2>Use it</h2></div>
               <p>Import it like any of your own components. Try the one below, it’s the real thing.</p>
               <div className="mt-[18px] overflow-hidden rounded-[20px] border border-border">
-                <ComponentFrame entry={bySlug("hold-to-confirm-button")!} className="m-1.5 h-[260px] rounded-[15px]" />
+                <ComponentFrame entry={bySlug("hold-to-confirm-button")!} zoom={2.6} className="m-1.5 h-[170px] rounded-[15px]" />
                 <div className="flex items-start justify-between gap-2 overflow-x-auto border-t border-border py-4 pl-5 pr-2.5">
                   <Code src={'import { HoldToConfirm } from "@/components/ui/hold-to-confirm"\n\n<HoldToConfirm duration={1400} onConfirm={deleteProject}>\n  Hold to delete\n</HoldToConfirm>'} />
                   <CopyButton text={'import { HoldToConfirm } from "@/components/ui/hold-to-confirm"\n\n<HoldToConfirm duration={1400} onConfirm={deleteProject}>\n  Hold to delete\n</HoldToConfirm>'} />
@@ -166,8 +212,8 @@ export default function DocsPage() {
                   <div key={a} className="pr two"><b>{a}</b><span>{b}</span></div>
                 ))}
               </div>
-              <h2 id="sec-testing">How we test</h2>
-              <p>Each component runs axe checks in CI and is tried by hand in VoiceOver on macOS and iOS and NVDA on Windows before it ships. Found a gap? Open an issue and it goes to the top of the list.</p>
+              <h2 id="sec-testing">Found a gap?</h2>
+              <p>Accessibility is checked by hand as components are added, so some gaps will slip through. Found one? Make a PR and I’ll take a look.</p>
               <Pager prev={["theming", "Theming"]} next={["library", "Browse components"]} />
             </>
           )}
@@ -175,17 +221,22 @@ export default function DocsPage() {
 
         <aside className="tc hidden lg:sticky lg:top-6 lg:block">
           <div className="mb-2.5 text-[13px] text-text-3">On this page</div>
-          {toc.map(([id, label]) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              className={activeToc === id ? "on" : ""}
-              onClick={(e) => { e.preventDefault(); setTocOn(id); document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
-            >
-              {label}
-            </a>
-          ))}
-          <a href={LINKS.githubEdit} target="_blank" rel="noreferrer" title="Edit this page on GitHub" className="!mt-5 flex items-center gap-1.5 !border-0 !pl-0">
+          <div ref={tocBox} className="tc-list">
+            <span className="tc-bar" style={{ transform: `translateY(${bar.top}px)`, height: bar.height }} />
+            {toc.map(([id, label]) => (
+              <a
+                key={id}
+                data-id={id}
+                href={`#${id}`}
+                className={activeToc === id ? "on" : ""}
+                onClick={(e) => { e.preventDefault(); setTocOn(id); lockUntil.current = Date.now() + 900; document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+              >
+                {label}
+              </a>
+            ))}
+          </div>
+          <div className="tc-prog"><span style={{ transform: `scaleX(${progress})` }} /></div>
+          <a href={LINKS.githubEdit} target="_blank" rel="noreferrer" title="Edit this page on GitHub" className="!mt-5 !flex items-center gap-1.5 !pl-0">
             <Github size={15} />Edit on GitHub
           </a>
         </aside>
