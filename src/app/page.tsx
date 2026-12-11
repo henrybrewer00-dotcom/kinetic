@@ -8,17 +8,17 @@ import { ArrowRight, ClaudeMark, CursorMark, Github, Tick } from "@/components/I
 import { LINKS } from "@/lib/links";
 import { COMPONENT_COUNT, bySlug } from "@/lib/catalog";
 
-const NEW_CARDS = ["invite-teammates-modal", "plan-usage-meter", "feedback-widget", "file-tree"];
+const NEW_CARDS = ["gradient-mesh", "gradient-text", "logo-marquee", "interactive-dot-grid"];
 
-const Live = ({ slug, className = "" }: { slug: string; className?: string }) => {
+const Live = ({ slug, className = "", zoom = 1, fill = false }: { slug: string; className?: string; zoom?: number; fill?: boolean }) => {
   const c = bySlug(slug)!;
-  return <ComponentFrame entry={c} className={className} />;
+  return <ComponentFrame entry={c} zoom={zoom} fill={fill} maxScale={1.3} className={className} />;
 };
 
 export default function Landing() {
   return (
     <div className="flex min-h-svh flex-col overflow-x-clip bg-white">
-      <div className="sky relative" style={{ backgroundPosition: "center top" }}>
+      <div className="sky relative" style={{ backgroundPosition: "center top", backgroundSize: "cover" }}>
         <SiteNav />
         <section className="flex flex-col items-center px-6 pb-12 pt-12 text-center md:pt-20">
           <h1 className="disp max-w-[820px] text-balance text-[40px] font-medium leading-[1.04] text-white md:text-[64px]">
@@ -37,21 +37,33 @@ export default function Landing() {
         </section>
 
         <section className="relative z-[1] grid grid-cols-1 items-start gap-7 px-4 pb-24 pt-2 md:grid-cols-3 md:gap-x-8 md:px-12 lg:px-24">
-          <div className="qc qin md:col-span-2 md:-rotate-[1.2deg]">
-            <Live slug="toggles-with-personality" className="h-[300px] md:h-[340px]" />
-            <CardFoot slug="toggles-with-personality" />
+          <div className="qc qin md:col-span-2">
+            <Live slug="aurora-background" fill zoom={1.1} className="h-[300px] md:h-[360px]" />
+            <CardFoot slug="aurora-background" />
           </div>
-          <div className="qc qin md:translate-y-[18px] md:rotate-[1.6deg]">
-            <Live slug="hold-to-confirm-button" className="h-[300px] md:h-[340px]" />
-            <CardFoot slug="hold-to-confirm-button" />
+          <div className="qc qin">
+            <Live slug="tilt-card" fill zoom={1.1} className="h-[300px] md:h-[360px]" />
+            <CardFoot slug="tilt-card" />
           </div>
-          <div className="qc qin md:translate-y-2 md:rotate-1">
-            <Live slug="odometer-pricing-toggle" className="h-[300px]" />
-            <CardFoot slug="odometer-pricing-toggle" />
+          <div className="qc qin">
+            <Live slug="scramble-text" fill zoom={0.9} className="h-[300px] md:h-[340px]" />
+            <CardFoot slug="scramble-text" />
           </div>
-          <div className="qc qin md:col-span-2 md:translate-y-5 md:-rotate-[.8deg]">
-            <Live slug="otp-code-input" className="h-[300px]" />
-            <CardFoot slug="otp-code-input" />
+          <div className="qc qin md:col-span-2">
+            <Live slug="spotlight-cards" fill zoom={1.1} className="h-[300px] md:h-[340px]" />
+            <CardFoot slug="spotlight-cards" />
+          </div>
+          <div className="qc qin">
+            <Live slug="border-beam" fill zoom={0.9} className="h-[300px] md:h-[340px]" />
+            <CardFoot slug="border-beam" />
+          </div>
+          <div className="qc qin">
+            <Live slug="shimmer-text" fill zoom={0.9} className="h-[300px] md:h-[340px]" />
+            <CardFoot slug="shimmer-text" />
+          </div>
+          <div className="qc qin">
+            <Live slug="magnifying-dock" fill zoom={0.9} className="h-[300px] md:h-[340px]" />
+            <CardFoot slug="magnifying-dock" />
           </div>
         </section>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[260px] bg-gradient-to-b from-white/0 via-white/80 to-white" />
