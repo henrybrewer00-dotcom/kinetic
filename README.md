@@ -28,7 +28,7 @@
 The MCP server in [`mcp/`](mcp) gives Claude Code, Cursor, Codex and Zed four tools: search, list, get and add.
 
 ```bash
-claude mcp add kinetic -- npx -y https://usekinetic.vercel.app/kinetic-mcp.tgz
+claude mcp add kinetic -- npx -y --allow-remote=all https://usekinetic.vercel.app/kinetic-mcp.tgz
 ```
 
 Setup for the other agents is on [usekinetic.vercel.app/mcp](https://usekinetic.vercel.app/mcp). It runs locally, needs Node 18 or newer, and only downloads component files from the site.
