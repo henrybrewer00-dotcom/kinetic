@@ -444,3 +444,12 @@ button { font-family: inherit; }
 .mnav-i:hover, .mnav-i.on { background: var(--surface-2, #f4f4f4); }
 @keyframes mnav-in { from { opacity: 0; transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .mnav { animation: none; } }
+
+/* home hero: keep the clouds in view around the headline */
+.hero-sky { background-color: #fff; background-position: center -330px; background-size: max(100%, 1900px) auto; }
+@media (max-width: 767px) { .hero-sky { background-position: center -120px; background-size: max(100%, 1100px) auto; } }
+/* narrow cards: drop the category so the footer stays on one line */
+.qc { container-type: inline-size; }
+.qf { flex-wrap: nowrap; }
+@container (max-width: 460px) { .qf .qm { display: none; } }
+@container (max-width: 330px) { .qf .ib { padding: 0 6px; } }

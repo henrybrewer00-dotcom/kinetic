@@ -19,16 +19,16 @@ const Live = ({ slug, className = "", zoom = 1, fill = false }: { slug: string; 
 export default function Landing() {
   return (
     <div className="flex min-h-svh flex-col overflow-x-clip bg-white">
-      <div className="sky relative" style={{ backgroundPosition: "center top", backgroundSize: "cover" }}>
+      <div className="sky hero-sky relative">
         <SiteNav />
-        <section className="flex flex-col items-center px-6 pb-12 pt-12 text-center md:pt-20">
+        <section className="flex flex-col items-center px-6 pb-24 pt-16 text-center md:pb-[170px] md:pt-[120px]">
           <h1 className="disp max-w-[820px] text-balance text-[40px] font-medium leading-[1.04] text-white md:text-[64px]">
             Animated UI components, free and open source
           </h1>
-          <p className="mt-[22px] max-w-[660px] text-balance text-[17px] leading-[1.5] text-white/90 md:text-[19px]">
+          <p className="mt-7 max-w-[660px] text-balance text-[17px] leading-[1.5] text-white/90 md:text-[19px]">
             {COMPONENT_COUNT} components you copy into your app and change however you like. A free MCP server lets your coding agent find and add them for you.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-2.5">
+          <div className="mt-11 flex flex-wrap justify-center gap-3">
             <Link href="/components" className="gb">Browse components</Link>
             <div className="cp-row">
               <span className="cp-code" title={MCP_CMD}><b>$</b> claude mcp add kinetic</span>
@@ -37,7 +37,7 @@ export default function Landing() {
           </div>
         </section>
 
-        <section className="relative z-[1] grid grid-cols-1 items-start gap-7 px-4 pb-24 pt-2 md:grid-cols-3 md:gap-x-8 md:px-12 lg:px-24">
+        <section className="relative z-[1] mx-auto grid w-full max-w-[1280px] grid-cols-1 items-start gap-8 px-5 pb-24 pt-2 md:grid-cols-3 md:gap-10 md:px-12 md:pb-32">
           <div className="qc qin md:col-span-2">
             <Live slug="aurora-background" fill zoom={1.1} className="h-[300px] md:h-[360px]" />
             <CardFoot slug="aurora-background" />
@@ -70,7 +70,7 @@ export default function Landing() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[260px] bg-gradient-to-b from-white/0 via-white/80 to-white" />
       </div>
 
-      <section className="rise grid items-center gap-10 px-6 pb-20 pt-16 lg:grid-cols-[440px_1fr] lg:gap-16 lg:px-16">
+      <section className="rise mx-auto grid w-full max-w-[1280px] items-center gap-12 px-6 pb-32 pt-8 md:px-12 lg:grid-cols-[440px_1fr] lg:gap-20 lg:pt-12">
         <div>
           <h2 className="disp text-balance text-[32px] font-medium leading-[1.08] md:text-[42px]">A free MCP server, so your agent knows every component</h2>
           <p className="mt-[18px] text-[17px] leading-[1.55] text-text-2">
@@ -115,7 +115,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="px-6 pb-6 md:px-16">
+      <section className="mx-auto w-full max-w-[1280px] px-6 pb-10 md:px-12">
         <div className="flex items-end justify-between gap-4">
           <div>
             <h2 className="disp text-[32px] font-medium leading-[1.1]">New this week</h2>
@@ -125,13 +125,13 @@ export default function Landing() {
             See all {COMPONENT_COUNT} <ArrowRight />
           </Link>
         </div>
-        <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {NEW_CARDS.map((slug) => <Tile key={slug} entry={bySlug(slug)!} />)}
         </div>
       </section>
 
       <section
-        className="mt-6 flex flex-col items-center px-6 pb-32 pt-24 text-center text-white md:h-[740px] md:pt-[290px]"
+        className="mt-20 flex flex-col items-center px-6 pb-32 pt-24 text-center text-white md:h-[740px] md:pt-[290px]"
         style={{
           background:
             "linear-gradient(180deg,#fff 0,#fff 40px,rgba(255,255,255,.9) 100px,rgba(255,255,255,.6) 170px,rgba(255,255,255,.28) 240px,rgba(255,255,255,.08) 300px,rgba(255,255,255,0) 340px) top / 100% 100% no-repeat, linear-gradient(0deg,rgba(255,255,255,.75) 0,rgba(255,255,255,0) 90px) bottom / 100% 100% no-repeat, linear-gradient(0deg,rgba(20,50,110,.42),rgba(20,50,110,.42)), #5b8fd6 var(--sky-img) center bottom / cover no-repeat",
