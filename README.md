@@ -13,7 +13,8 @@
 ## What's inside
 
 - **`components/`**: one `.html` file per component, with its markup, styles and behaviour in that file. Open any of them straight in a browser.
-- **`components/index.json`**: name, category and size of every component.
+- **`components/index.json`**: name, category, size and search tags of every component.
+- **`mcp/`**: the MCP server. The build packs it into `public/kinetic-mcp.tgz`.
 - **`src/`**: the Next.js site with the landing page, component browser, docs and sign-in.
 
 ## Use a component
@@ -21,6 +22,16 @@
 - Open the file in [`components/`](components) or on the site, then click **Copy HTML**.
 - Paste it into a page, or drop it in an `<iframe>`. No install, no build step and no account.
 - Want it as React or Vue? Hand the file to your coding agent and ask it to port it.
+
+## Let your agent add them
+
+The MCP server in [`mcp/`](mcp) gives Claude Code, Cursor, Codex and Zed four tools: search, list, get and add.
+
+```bash
+claude mcp add kinetic -- npx -y https://usekinetic.vercel.app/kinetic-mcp.tgz
+```
+
+Setup for the other agents is on [usekinetic.vercel.app/mcp](https://usekinetic.vercel.app/mcp). It runs locally, needs Node 18 or newer, and only downloads component files from the site.
 
 ## Components
 
@@ -59,7 +70,7 @@ Want a new component, or a fix to one that exists? Make a PR and I'll take a loo
 
 1. Fork the repo and create a branch.
 2. Add your component as a single HTML file in `components/<name>.html`, with markup, styles and script inline.
-3. Add a line for it to `components/index.json` (slug, name, category, width, height).
+3. Add a line for it to `components/index.json` (slug, name, category, width, height, tags).
 4. Run `npm run dev` and check it at `/components/<name>`.
 5. Open a PR with a short clip or screenshot of it moving.
 
