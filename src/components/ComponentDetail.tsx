@@ -6,9 +6,10 @@ import { SiteNav } from "./SiteNav";
 import { Tile } from "./Tile";
 import { ComponentFrame } from "./ComponentFrame";
 import { useSession } from "./SessionProvider";
-import { CATALOG, fileUrl, type ComponentEntry } from "@/lib/catalog";
+import { CATALOG, type ComponentEntry } from "@/lib/catalog";
 import { LINKS } from "@/lib/links";
 import { ArrowLeft, Copy, Heart, Tick } from "./Icons";
+import { agentPrompt, copyText, getSource, trackCopy } from "@/lib/copy";
 
 export function ComponentDetail({ slug }: { slug: string }) {
   const entry = CATALOG.find((c) => c.slug === slug) as ComponentEntry;
@@ -31,16 +32,25 @@ export function ComponentDetail({ slug }: { slug: string }) {
     timer.current = window.setTimeout(() => setToast(null), 2200);
   };
 
+  const [copiedAgent, setCopiedAgent] = useState(false);
+  useEffect(() => { getSource(entry.slug).catch(() => {}); }, [entry.slug]);
+
   const copy = async () => {
-    try {
-      const html = await (await fetch(fileUrl(entry.slug))).text();
-      await navigator.clipboard.writeText(html);
+    if (await copyText(getSource(entry.slug))) {
       setCopied(true);
       flash(`Copied ${entry.name}`);
+      trackCopy(entry.slug, "html", "page");
       window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      flash("Couldn’t copy. Use View source instead.");
-    }
+    } else flash("Couldn’t copy. Use View source instead.");
+  };
+
+  const copyAgent = async () => {
+    if (await copyText(getSource(entry.slug).then((h) => agentPrompt(entry, h)))) {
+      setCopiedAgent(true);
+      flash("Copied. Paste it into Claude Code, Cursor or Codex.");
+      trackCopy(entry.slug, "agent", "page");
+      window.setTimeout(() => setCopiedAgent(false), 1600);
+    } else flash("Couldn’t copy. Use View source instead.");
   };
 
   const isSaved = saved.includes(entry.slug);
@@ -74,8 +84,11 @@ export function ComponentDetail({ slug }: { slug: string }) {
             <Heart size={16} filled={isSaved} />{isSaved ? "Saved" : "Save"}
           </button>
           <a className="lib-btn" href={`${LINKS.github}/blob/main/components/${entry.slug}.html`} target="_blank" rel="noreferrer">View source</a>
-          <button className="gb !h-9 !rounded-[10px] !px-3.5 !text-[14px]" onClick={copy}>
+          <button className="lib-btn" onClick={copy} aria-label={copied ? `Copied ${entry.name}` : `Copy HTML for ${entry.name}`}>
             {copied ? <Tick size={16} /> : <Copy size={16} />}{copied ? "Copied" : "Copy HTML"}
+          </button>
+          <button className="gb !h-9 !rounded-[10px] !px-3.5 !text-[14px]" onClick={copyAgent} aria-label={copiedAgent ? "Copied prompt for your agent" : `Copy ${entry.name} as a prompt for your coding agent`}>
+            {copiedAgent ? <Tick size={16} /> : <Copy size={16} />}{copiedAgent ? "Copied" : "Copy for agent"}
           </button>
         </div>
 
@@ -83,7 +96,7 @@ export function ComponentDetail({ slug }: { slug: string }) {
           <ComponentFrame key={replay} entry={entry} maxScale={1.35} className="h-[62svh] min-h-[380px] w-full" />
           <button className="absolute right-3 top-3 rounded-lg bg-white/90 px-2.5 py-1 text-[13px] text-text-2 shadow-sm hover:text-text" onClick={() => setReplay((n) => n + 1)}>Replay</button>
         </div>
-        <p className="mt-3 text-[14px] text-text-3">Interact with it above. One HTML file, no install and no account needed to copy.</p>
+        <p className="mt-3 text-[14px] text-text-3">Interact with it above. Copy for agent gives Claude Code, Cursor or Codex the full file and instructions to fit it into your project.</p>
 
         <section className="mt-14">
           <div className="mb-4 flex items-baseline gap-2">

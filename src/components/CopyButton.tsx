@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { track } from "@vercel/analytics";
 import { Copy, Tick } from "./Icons";
 
 export function useCopy(text: string, ms = 1600) {
@@ -9,6 +10,7 @@ export function useCopy(text: string, ms = 1600) {
   useEffect(() => () => window.clearTimeout(t.current), []);
   const copy = () => {
     navigator.clipboard?.writeText(text).catch(() => {});
+    track("copy_command", { page: window.location.pathname, what: text.length > 60 ? `${text.slice(0, 57)}…` : text });
     setOk(true);
     window.clearTimeout(t.current);
     t.current = window.setTimeout(() => setOk(false), ms);
