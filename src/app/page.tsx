@@ -6,7 +6,7 @@ import { CardFoot } from "@/components/CardFoot";
 import { Tile } from "@/components/Tile";
 import { ComponentFrame } from "@/components/ComponentFrame";
 import { ArrowRight, ClaudeMark, CursorMark, Github, Tick } from "@/components/Icons";
-import { LINKS } from "@/lib/links";
+import { LINKS, MCP_CMD } from "@/lib/links";
 import { COMPONENT_COUNT, bySlug } from "@/lib/catalog";
 
 const NEW_CARDS = ["gradient-mesh", "gradient-text", "logo-marquee", "interactive-dot-grid"];
@@ -26,13 +26,13 @@ export default function Landing() {
             Animated UI components, free and open source
           </h1>
           <p className="mt-[22px] max-w-[660px] text-balance text-[17px] leading-[1.5] text-white/90 md:text-[19px]">
-            {COMPONENT_COUNT} components you copy into your app and change however you like. A free MCP server lets Claude Code and Cursor add them for you.
+            {COMPONENT_COUNT} components you copy into your app and change however you like. A free MCP server lets your coding agent find and add them for you.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-2.5">
             <Link href="/components" className="gb">Browse components</Link>
             <div className="cp-row">
-              <span className="cp-code"><b>$</b> npx kinetic mcp add</span>
-              <MorphCopy text="npx kinetic mcp add" />
+              <span className="cp-code" title={MCP_CMD}><b>$</b> claude mcp add kinetic</span>
+              <MorphCopy text={MCP_CMD} />
             </div>
           </div>
         </section>
@@ -77,7 +77,7 @@ export default function Landing() {
             Add it once. Then ask for what you need in plain words, and your agent finds the right component, pulls the source and fits it to your code.
           </p>
           <div className="mt-7 flex flex-col rounded-2xl bg-[#f6f6f6] px-[18px] py-1">
-            {["Free, MIT licensed, runs on your machine", "Reads your Tailwind setup and path aliases", "New components show up the day they ship"].map((t, i) => (
+            {["Free, MIT licensed, runs on your machine", "One HTML file per component, no dependencies", "New components show up the day they ship"].map((t, i) => (
               <div key={t} className={`flex h-[52px] items-center gap-3 text-[15px] ${i < 2 ? "border-b border-[#ebebeb]" : ""}`}>
                 <Tick size={18} className="text-text-2" />
                 {t}
@@ -94,11 +94,11 @@ export default function Landing() {
         <div className="min-w-0 overflow-hidden rounded-3xl border border-border">
           <div className="mono flex flex-col overflow-x-auto px-6 py-7 text-[14px] leading-[1.8] text-[#3a3a3a] md:px-8">
             <div className="rounded-xl bg-[#f6f6f6] px-4 py-3 font-sans text-[15px] leading-normal text-text">Add a hold to delete button to the danger zone in project settings</div>
-            <div className="mt-[18px] whitespace-nowrap"><span className="text-[#d97757]">●</span> kinetic.search <span className="text-[#8a8a8a]">"delete confirm"</span></div>
-            <div className="whitespace-nowrap pl-[18px] text-[#8a8a8a]">3 results: hold-to-confirm, undo-toast, confirm-dialog</div>
-            <div className="whitespace-nowrap"><span className="text-[#d97757]">●</span> kinetic.get <span className="text-[#8a8a8a]">"hold-to-confirm"</span></div>
-            <div className="whitespace-nowrap"><span className="text-[#d97757]">●</span> Write components/ui/hold-to-confirm.tsx <span className="text-success">+142</span></div>
-            <div className="whitespace-nowrap"><span className="text-[#d97757]">●</span> Edit app/settings/danger-zone.tsx <span className="text-success">+4</span> <span className="text-danger">−2</span></div>
+            <div className="mt-[18px] whitespace-nowrap"><span className="text-[#d97757]">●</span> search_components <span className="text-[#8a8a8a]">"delete confirm"</span></div>
+            <div className="whitespace-nowrap pl-[18px] text-[#8a8a8a]">hold-to-confirm-button</div>
+            <div className="whitespace-nowrap"><span className="text-[#d97757]">●</span> get_component <span className="text-[#8a8a8a]">"hold-to-confirm-button"</span></div>
+            <div className="whitespace-nowrap"><span className="text-[#d97757]">●</span> Write components/HoldToConfirm.tsx</div>
+            <div className="whitespace-nowrap"><span className="text-[#d97757]">●</span> Edit app/settings/danger-zone.tsx</div>
             <div className="mt-2.5 overflow-hidden whitespace-nowrap rounded-xl border border-border text-[13px] leading-[1.9]">
               <div className="bg-danger-soft px-3.5 text-[#a42a21]">{"− <Button variant=\"destructive\" onClick={remove}>"}</div>
               <div className="bg-success-soft px-3.5 text-[#11713a]">{"+ <HoldToConfirm duration={1400} onConfirm={remove}>"}</div>
@@ -108,7 +108,7 @@ export default function Landing() {
           <div className="border-t border-border">
             <div className="px-6 pt-5 md:px-8">
               <div className="text-[15px] font-medium">Danger zone</div>
-              <div className="mt-0.5 text-[14px] text-text-3">localhost:3000/settings · added in 18s</div>
+              <div className="mt-0.5 text-[14px] text-text-3">localhost:3000/settings</div>
             </div>
             <Live slug="hold-to-confirm-button" zoom={3.6} className="h-[130px] pb-2" />
           </div>

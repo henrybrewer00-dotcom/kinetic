@@ -41,7 +41,7 @@ export function Browse() {
   };
 
   const term = q.trim().toLowerCase();
-  const results = useMemo(() => (term ? CATALOG.filter((c) => c.name.toLowerCase().includes(term) || c.category.toLowerCase().includes(term)) : []), [term]);
+  const results = useMemo(() => (term ? CATALOG.filter((c) => term.split(/\s+/).every((w) => `${c.name} ${c.category} ${c.tags ?? ""}`.toLowerCase().includes(w))) : []), [term]);
 
   return (
     <div className="min-h-svh bg-white">
@@ -82,7 +82,11 @@ export function Browse() {
         </aside>
 
         <main className="min-w-0 flex-1 px-4 pb-24 pt-6 md:px-8">
-          {/* phone: categories as chips */}
+          {/* phone: search and categories as chips */}
+          <label className="mb-3 flex h-10 items-center gap-2 rounded-[10px] bg-surface-2 px-3 text-text-3 md:hidden">
+            <Search size={16} />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search components" aria-label="Search components" className="min-w-0 flex-1 border-0 bg-transparent text-[15px] text-text outline-none" />
+          </label>
           <div className="-mx-4 mb-5 flex gap-2 overflow-x-auto px-4 md:hidden">
             {[null, ...CATEGORIES].map((c) => (
               <button key={c ?? "all"} onClick={() => pick(c)} className={`chip ${cat === c ? "on" : ""}`}>{c ?? "All"}</button>
@@ -118,8 +122,8 @@ export function Browse() {
 function Section({ title, count, onAll, children }: { title: string; count: number; onAll?: () => void; children: React.ReactNode }) {
   return (
     <section className="mb-12">
-      <div className="mb-4 flex items-baseline gap-2">
-        <h2 className="text-[18px] font-semibold tracking-[-0.01em]">{title}</h2>
+      <div className="mb-4 flex min-w-0 items-baseline gap-2">
+        <h2 className="min-w-0 text-[18px] font-semibold tracking-[-0.01em] [overflow-wrap:anywhere]">{title}</h2>
         <span className="text-[14px] text-text-3">{count}</span>
         {onAll && (
           <button onClick={onAll} className="ml-auto flex items-center gap-1 text-[14px] text-text-2 hover:text-text">View all <ArrowRight size={14} /></button>

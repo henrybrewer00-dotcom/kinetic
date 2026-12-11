@@ -11,8 +11,8 @@ export function Tile({ entry }: { entry: ComponentEntry }) {
       <div className="tile-stage">
         <ComponentFrame entry={entry} interactive={false} maxScale={1} zoom={1.12} className="h-full w-full" />
       </div>
-      <div className="flex items-center gap-2 px-1 pt-3">
-        <span className="truncate text-[14.5px] font-medium text-text">{entry.name}</span>
+      <div className="flex items-start gap-2 px-1 pt-3">
+        <span className="min-w-0 text-[14.5px] font-medium leading-[1.35] text-text">{entry.name}</span>
         <span className="ml-auto flex-none text-[13px] text-text-3">{entry.category}</span>
       </div>
     </Link>

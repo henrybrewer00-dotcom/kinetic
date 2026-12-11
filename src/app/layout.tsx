@@ -8,7 +8,7 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 
 export const metadata: Metadata = {
   title: "kinetic",
-  description: "Animated React components, free and open source",
+  description: "Animated UI components, free and open source",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -21,7 +21,7 @@ export function CardFoot({ slug }: { slug: string }) {
       <Link href={`/components/${slug}`} className="qn no-underline text-text hover:underline">{c.name}</Link>
       <span className="qm">{c.category}</span>
       <span className="flex-1" />
-      <button className="ib text-text" onClick={copy}>
+      <button className="ib text-text" onClick={copy} aria-label={ok ? `Copied ${c.name}` : `Copy HTML for ${c.name}`}>
         {ok ? <Tick size={16} /> : <Copy size={16} />}
         {ok ? "Copied" : "Copy HTML"}
       </button>

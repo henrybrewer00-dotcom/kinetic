@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Close, Github, Google, Heart, Logo, Tick } from "./Icons";
 
 const ERRORS: Record<string, string> = {
@@ -15,6 +15,14 @@ const ERRORS: Record<string, string> = {
 export function AuthScreen({ mode }: { mode: "signup" | "signin" }) {
   const signin = mode === "signin";
   const [terms, setTerms] = useState(false);
+  const termsBtn = useRef<HTMLButtonElement>(null);
+  const termsBox = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
+  // move focus into the dialog when it opens and back to the trigger when it closes
+  useEffect(() => {
+    if (terms) { wasOpen.current = true; termsBox.current?.querySelector<HTMLElement>("button")?.focus(); }
+    else if (wasOpen.current) { wasOpen.current = false; termsBtn.current?.focus(); }
+  }, [terms]);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -47,7 +55,7 @@ export function AuthScreen({ mode }: { mode: "signup" | "signin" }) {
         </div>
         <div className="fl hidden w-[280px] rotate-[4deg] px-4 py-3.5 xl:block" style={{ right: "8%", top: "10%" }}>
           <div className="flex items-center gap-2 text-[13px] text-text-2"><span className="text-accent"><Tick size={18} /></span>Copied for Claude Code</div>
-          <div className="mono mt-2.5 rounded-xl bg-surface-2 p-3 text-[12.5px] leading-[1.6]">Use the kinetic MCP to add <span className="text-accent">otp-input</span> to verify-email.tsx</div>
+          <div className="mono mt-2.5 rounded-xl bg-surface-2 p-3 text-[12.5px] leading-[1.6]">Use the kinetic MCP to add <span className="text-accent">otp-code-input</span> to the verify page</div>
         </div>
         <div className="fl hidden w-[220px] -rotate-3 items-center gap-3 px-4 py-3.5 xl:flex" style={{ right: "9%", bottom: "14%" }}>
           <div className="flex">
@@ -77,14 +85,14 @@ export function AuthScreen({ mode }: { mode: "signup" | "signin" }) {
             {signin ? <>New to Kinetic? <Link href="/signup" className={switchLink}>Create an account</Link></> : <>Already have an account? <Link href="/signin" className={switchLink}>Sign in</Link></>}
           </p>
           <p className="mt-3.5 text-center text-[13px] leading-[1.5] text-text-3">
-            We never post to GitHub or read your repos.<br />By continuing you agree to the <button className="cursor-pointer border-0 bg-transparent p-0 text-[13px] text-text-2 underline" onClick={() => setTerms(true)}>terms</button>.
+            We never post to GitHub or read your repos.<br />By continuing you agree to the <button ref={termsBtn} className="cursor-pointer border-0 bg-transparent p-0 text-[13px] text-text-2 underline" onClick={() => setTerms(true)}>terms</button>.
           </p>
         </div>
       </div>
 
       <div className="absolute inset-0 z-10 flex items-center justify-center" style={{ pointerEvents: terms ? "auto" : "none" }}>
         <div className="tm-s" style={{ opacity: terms ? 1 : 0 }} onClick={() => setTerms(false)} />
-        <div className="tm-c" role="dialog" aria-label="Terms" aria-hidden={!terms} style={{ opacity: terms ? 1 : 0, transform: terms ? "none" : "translateY(12px) scale(.98)" }}>
+        <div ref={termsBox} className="tm-c" role="dialog" aria-modal="true" aria-label="Terms" aria-hidden={!terms} inert={!terms} style={{ opacity: terms ? 1 : 0, transform: terms ? "none" : "translateY(12px) scale(.98)" }}>
           <div className="flex items-start justify-between py-7 pl-8 pr-6 pb-2">
             <div>
               <div className="disp text-[22px] font-medium leading-[1.2]">Terms</div>
@@ -95,7 +103,7 @@ export function AuthScreen({ mode }: { mode: "signup" | "signin" }) {
           <div className="tm-b">
             <h3>The components are yours</h3><p>Every component is MIT licensed. Use it in personal and commercial work, change it and ship it. Keeping the licence notice in the file is all we ask.</p>
             <h3>Your account</h3><p>An account only stores the components you save. We get your name, email and photo from GitHub or Google and nothing else. We never post on your behalf or read your repositories.</p>
-            <h3>The MCP server</h3><p>The server runs on your machine. It reads your Tailwind config and path aliases to place files, and sends nothing about your code to us.</p>
+            <h3>The MCP server</h3><p>The server runs on your machine. It only downloads component files from this site and writes the ones you ask for. It never reads your project or sends anything about your code to us.</p>
             <h3>Deleting your data</h3><p>Delete your account from settings at any time and everything tied to it goes within 30 days.</p>
             <h3>No warranty</h3><p>Kinetic is provided as is. Test components in your own app before you rely on them.</p>
           </div>

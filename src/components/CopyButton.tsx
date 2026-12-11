@@ -20,8 +20,9 @@ export function useCopy(text: string, ms = 1600) {
 export function CopyButton({ text }: { text: string }) {
   const { ok, copy } = useCopy(text);
   return (
-    <button className="cpb" aria-label="Copy" onClick={copy}>
+    <button className="cpb" aria-label={ok ? "Copied" : "Copy"} onClick={copy}>
       {ok ? <Tick size={18} className="text-text" /> : <Copy size={18} />}
+      <span className="sr-only" role="status">{ok ? "Copied" : ""}</span>
     </button>
   );
 }
@@ -30,7 +31,7 @@ export function CopyButton({ text }: { text: string }) {
 export function MorphCopy({ text }: { text: string }) {
   const { ok, copy } = useCopy(text, 2000);
   return (
-    <button aria-label="Copy" className={`cp ${ok ? "on" : ""}`} onClick={copy}>
+    <button aria-label={ok ? "Copied" : "Copy command"} className={`cp ${ok ? "on" : ""}`} onClick={copy}>
       <span className="cp-ic" style={{ order: 1 }}>
         <Copy className="ic-copy" />
         <svg className="ic-chk" width="18" height="18" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24">
@@ -38,6 +39,7 @@ export function MorphCopy({ text }: { text: string }) {
         </svg>
       </span>
       <span className="cp-t" style={{ order: 2 }}>Copied!</span>
+      <span className="sr-only" role="status">{ok ? "Copied" : ""}</span>
     </button>
   );
 }
