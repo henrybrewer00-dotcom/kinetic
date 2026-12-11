@@ -88,7 +88,7 @@ export function AuthScreen({ mode }: { mode: "signup" | "signin" }) {
           <div className="flex items-start justify-between py-7 pl-8 pr-6 pb-2">
             <div>
               <div className="disp text-[22px] font-medium leading-[1.2]">Terms</div>
-              <div className="mt-1 text-[13px] text-text-3">Updated June 2, 2025</div>
+              <div className="mt-1 text-[13px] text-text-3">Updated December 10, 2026</div>
             </div>
             <button className="round-x" aria-label="Close" onClick={() => setTerms(false)}><Close /></button>
           </div>
