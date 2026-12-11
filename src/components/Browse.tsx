@@ -45,7 +45,7 @@ export function Browse() {
 
   return (
     <div className="min-h-svh bg-white">
-      <div className="sky sticky top-0 z-20" style={{ backgroundPosition: "center -60px" }}>
+      <div className="sticky top-0 z-20" style={{ background: "linear-gradient(180deg,#2b7bff,#1a6dff)" }}>
         <SiteNav className="!h-[60px] !px-5" />
       </div>
       <div className="flex">
