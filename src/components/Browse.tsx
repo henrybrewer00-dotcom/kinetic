@@ -19,7 +19,7 @@ export function Browse() {
 
   // ?c=buttons opens a category; keeps links shareable
   useEffect(() => {
-    const c = new URLSearchParams(window.location.search).get("c");
+    const c = (new URLSearchParams(window.location.search).get("c") ?? "").toLowerCase();
     const match = CATEGORIES.find((x) => slugOf(x) === c);
     if (match) setCat(match);
   }, []);

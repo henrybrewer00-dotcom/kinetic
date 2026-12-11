@@ -8,6 +8,15 @@ export function ComponentFrame({ entry, maxScale = 1, zoom = 1, fill = false, cl
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   const [box2, setBox2] = useState<{ w: number; h: number } | null>(null);
+  // only run a preview while it is near the screen, so a page of 50 live components stays smooth
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: "300px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const el = box.current;
@@ -28,6 +37,7 @@ export function ComponentFrame({ entry, maxScale = 1, zoom = 1, fill = false, cl
 
   return (
     <div ref={box} className={`relative flex items-center justify-center overflow-hidden ${className}`}>
+      {near && (
       <iframe
         key={entry.slug}
         src={fileUrl(entry.slug)}
@@ -49,11 +59,12 @@ export function ComponentFrame({ entry, maxScale = 1, zoom = 1, fill = false, cl
             }
           } catch {}
         }}
-        className="block flex-none border-0 bg-white"
+        className="cf-in block flex-none border-0 bg-white"
         style={{ transform: `scale(${scale})`, pointerEvents: interactive ? "auto" : "none" }}
         tabIndex={interactive ? 0 : -1}
         sandbox={interactive ? undefined : "allow-scripts"}
       />
+      )}
     </div>
   );
 }

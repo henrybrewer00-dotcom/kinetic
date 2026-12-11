@@ -9,7 +9,7 @@ export function Tile({ entry }: { entry: ComponentEntry }) {
   return (
     <Link href={`/components/${entry.slug}`} className="tile group" aria-label={entry.name}>
       <div className="tile-stage">
-        <ComponentFrame entry={entry} interactive={false} maxScale={1} zoom={1.3} className="h-full w-full" />
+        <ComponentFrame entry={entry} interactive={false} maxScale={1} zoom={1.12} className="h-full w-full" />
       </div>
       <div className="flex items-center gap-2 px-1 pt-3">
         <span className="truncate text-[14.5px] font-medium text-text">{entry.name}</span>
