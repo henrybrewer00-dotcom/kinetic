@@ -1,0 +1,12 @@
+{
+  "name": "kinetic-components-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Kinetic: lets your coding agent search, read and add Kinetic components.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "kinetic-components-mcp": "index.js" },
+  "files": ["index.js", "README.md"],
+  "engines": { "node": ">=18" },
+  "repository": { "type": "git", "url": "git+https://github.com/henrybrewer00-dotcom/kinetic.git", "directory": "mcp" },
+  "homepage": "https://usekinetic.vercel.app/mcp"
+}
