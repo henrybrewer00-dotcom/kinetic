@@ -2,7 +2,7 @@
 
 # Kinetic
 
-**51 animated UI components. Each one is a single HTML file.**
+**53 animated UI components. Each one is a single HTML file.**
 
 [usekinetic.vercel.app](https://usekinetic.vercel.app) · [Browse components](https://usekinetic.vercel.app/components) · [MIT](LICENSE)
 
@@ -37,7 +37,7 @@ Setup for the other agents is on [usekinetic.vercel.app/mcp](https://usekinetic.
 
 | Category | Components |
 | --- | --- |
-| Backgrounds | [Aurora Background](components/aurora-background.html) · [Gradient Mesh](components/gradient-mesh.html) · [Interactive Dot Grid](components/interactive-dot-grid.html) |
+| Backgrounds | [Aurora Background](components/aurora-background.html) · [Dither Field](components/dither-field.html) · [Silk Flow](components/silk-flow.html) · [ASCII Field](components/ascii-field.html) · [Interactive Dot Grid](components/interactive-dot-grid.html) |
 | Text | [Shimmer Text](components/shimmer-text.html) · [Scramble Text](components/scramble-text.html) · [Gradient Text](components/gradient-text.html) |
 | Effects | [Logo Marquee](components/logo-marquee.html) · [Border Beam](components/border-beam.html) · [Spotlight Cards](components/spotlight-cards.html) · [Tilt Card](components/tilt-card.html) · [Magnifying Dock](components/magnifying-dock.html) · [Hero Block](components/hero-block.html) |
 | Buttons | [Odometer Pricing Toggle](components/odometer-pricing-toggle.html) · [Hold-to-Confirm Button](components/hold-to-confirm-button.html) · [Morphing Copy Button](components/morphing-copy-button.html) · [Toggles with Personality](components/toggles-with-personality.html) |
