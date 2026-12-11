@@ -3,7 +3,7 @@
 Lets your coding agent search, read and add [Kinetic](https://usekinetic.vercel.app) components.
 
 ```
-claude mcp add kinetic -- npx -y https://usekinetic.vercel.app/kinetic-mcp.tgz
+claude mcp add kinetic -- npx -y --allow-remote=all https://usekinetic.vercel.app/kinetic-mcp.tgz
 ```
 
 Other agents: https://usekinetic.vercel.app/mcp
