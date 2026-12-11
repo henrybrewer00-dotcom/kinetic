@@ -30,7 +30,7 @@ export function SiteNav({ minimal = false, className = "" }: { minimal?: boolean
   return (
     <nav className={`relative flex h-[72px] items-center gap-1 px-4 text-white sm:gap-2 md:px-10 ${className}`}>
       <Link href="/" className="mr-2 flex items-center gap-[9px] text-white no-underline md:mr-5" aria-label="kinetic home">
-        <Logo size={24} />
+        <span className="grid size-[30px] place-items-center rounded-[8px] bg-[#0a0a0a] text-white"><Logo size={20} /></span>
         <span className="disp text-[18px] font-semibold leading-none">kinetic</span>
       </Link>
       <div className="hidden items-center gap-1 md:flex">
