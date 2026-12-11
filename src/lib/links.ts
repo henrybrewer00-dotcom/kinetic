@@ -9,4 +9,5 @@ export const LINKS = {
 
 /** The MCP server is packed into the site at build time (see scripts/sync-components.mjs). */
 export const MCP_URL = "https://usekinetic.vercel.app/kinetic-mcp.tgz";
-export const MCP_CMD = `claude mcp add kinetic -- npx -y ${MCP_URL}`;
+/** npm 12 refuses URL packages unless --allow-remote is set; older npm ignores the flag. */
+export const MCP_CMD = `claude mcp add kinetic -- npx -y --allow-remote=all ${MCP_URL}`;
