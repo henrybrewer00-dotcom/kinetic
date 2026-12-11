@@ -323,7 +323,7 @@ button { font-family: inherit; }
 .ctile .ft span { font-size: 12px; font-weight: 400; color: var(--text-3); }
 .fx { margin-top: 20px; display: flex; flex-direction: column; }
 .fx div { display: flex; gap: 12px; align-items: baseline; font-size: 15px; line-height: 1.5; color: var(--text-2); padding: 8px 0; }
-.fx em { font-style: normal; flex: none; width: 64px; font-size: 12px; font-weight: 500; color: var(--text-3); }
+.fx em { font-style: normal; flex: none; width: 92px; font-size: 12px; font-weight: 500; color: var(--text-3); }
 @media (max-width: 768px) { .ce { grid-template-columns: 1fr; gap: 16px; } .ce-d { position: static; } .ct3 { grid-template-columns: 1fr; } }
 
 /* library */
@@ -430,3 +430,7 @@ button { font-family: inherit; }
 .pager > .dn:hover { border-color: #d4d4d8 !important; translate: 0 -2px; box-shadow: 0 10px 24px -16px rgba(0,0,0,.25); }
 .pager > .dn > span:first-child { font-size: 13px; color: var(--text-3); }
 .pager > .dn > span:last-child { font-size: 15px; font-weight: 500; color: var(--text); }
+
+/* changelog: live tiles under each entry */
+.cl-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+@media (max-width: 768px) { .cl-tiles { grid-template-columns: 1fr; } }
