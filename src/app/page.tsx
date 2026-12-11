@@ -3,17 +3,18 @@ import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MorphCopy } from "@/components/CopyButton";
 import { CardFoot } from "@/components/CardFoot";
+import { AgentDemo } from "@/components/AgentDemo";
 import { Tile } from "@/components/Tile";
 import { ComponentFrame } from "@/components/ComponentFrame";
 import { ArrowRight, ClaudeMark, CursorMark, Github, Tick } from "@/components/Icons";
 import { LINKS, MCP_CMD } from "@/lib/links";
 import { COMPONENT_COUNT, bySlug } from "@/lib/catalog";
 
-const NEW_CARDS = ["gradient-mesh", "gradient-text", "logo-marquee", "interactive-dot-grid"];
+const NEW_CARDS = ["dither-field", "silk-flow", "ascii-field", "gradient-text"];
 
-const Live = ({ slug, className = "", zoom = 1, fill = false }: { slug: string; className?: string; zoom?: number; fill?: boolean }) => {
+const Live = ({ slug, className = "", zoom = 1, fill = false, eager = false }: { slug: string; className?: string; zoom?: number; fill?: boolean; eager?: boolean }) => {
   const c = bySlug(slug)!;
-  return <ComponentFrame entry={c} zoom={zoom} fill={fill} maxScale={1.3} className={className} />;
+  return <ComponentFrame entry={c} zoom={zoom} fill={fill} eager={eager} maxScale={1.3} className={className} />;
 };
 
 export default function Landing() {
@@ -38,12 +39,12 @@ export default function Landing() {
         </section>
 
         <section className="relative z-[1] mx-auto grid w-full max-w-[1280px] grid-cols-1 items-start gap-8 px-5 pb-24 pt-2 md:grid-cols-3 md:gap-10 md:px-12 md:pb-32">
-          <div className="qc qin md:col-span-2">
-            <Live slug="aurora-background" fill zoom={1.1} className="h-[300px] md:h-[360px]" />
+          <div className="qc md:col-span-2">
+            <Live slug="aurora-background" eager fill zoom={1.1} className="h-[300px] md:h-[360px]" />
             <CardFoot slug="aurora-background" />
           </div>
-          <div className="qc qin">
-            <Live slug="tilt-card" fill zoom={1.1} className="h-[300px] md:h-[360px]" />
+          <div className="qc">
+            <Live slug="tilt-card" eager fill zoom={1.1} className="h-[300px] md:h-[360px]" />
             <CardFoot slug="tilt-card" />
           </div>
           <div className="qc qin">
@@ -92,19 +93,7 @@ export default function Landing() {
           </div>
         </div>
         <div className="min-w-0 overflow-hidden rounded-3xl border border-border">
-          <div className="mono flex flex-col overflow-x-auto px-6 py-7 text-[14px] leading-[1.8] text-[#3a3a3a] md:px-8">
-            <div className="rounded-xl bg-[#f6f6f6] px-4 py-3 font-sans text-[15px] leading-normal text-text">Add a hold to delete button to the danger zone in project settings</div>
-            <div className="mt-[18px] whitespace-nowrap"><span className="text-[#d97757]">●</span> search_components <span className="text-[#8a8a8a]">"delete confirm"</span></div>
-            <div className="whitespace-nowrap pl-[18px] text-[#8a8a8a]">hold-to-confirm-button</div>
-            <div className="whitespace-nowrap"><span className="text-[#d97757]">●</span> get_component <span className="text-[#8a8a8a]">"hold-to-confirm-button"</span></div>
-            <div className="whitespace-nowrap"><span className="text-[#d97757]">●</span> Write components/HoldToConfirm.tsx</div>
-            <div className="whitespace-nowrap"><span className="text-[#d97757]">●</span> Edit app/settings/danger-zone.tsx</div>
-            <div className="mt-2.5 overflow-hidden whitespace-nowrap rounded-xl border border-border text-[13px] leading-[1.9]">
-              <div className="bg-danger-soft px-3.5 text-[#a42a21]">{"− <Button variant=\"destructive\" onClick={remove}>"}</div>
-              <div className="bg-success-soft px-3.5 text-[#11713a]">{"+ <HoldToConfirm duration={1400} onConfirm={remove}>"}</div>
-              <div className="px-3.5 text-[#8a8a8a]">Delete project</div>
-            </div>
-          </div>
+          <AgentDemo />
           <div className="border-t border-border">
             <div className="px-6 pt-5 md:px-8">
               <div className="text-[15px] font-medium">Danger zone</div>
