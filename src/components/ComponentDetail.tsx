@@ -5,27 +5,18 @@ import { useEffect, useRef, useState } from "react";
 import { SiteNav } from "./SiteNav";
 import { Tile } from "./Tile";
 import { ComponentFrame } from "./ComponentFrame";
-import { useSession } from "./SessionProvider";
 import { CATALOG, type ComponentEntry } from "@/lib/catalog";
 import { LINKS } from "@/lib/links";
-import { ArrowLeft, Copy, Heart, Tick } from "./Icons";
+import { ArrowLeft, Copy, Tick } from "./Icons";
+import { SaveMenu } from "./SaveMenu";
 import { agentPrompt, copyText, getSource, trackCopy } from "@/lib/copy";
 
 export function ComponentDetail({ slug }: { slug: string }) {
   const entry = CATALOG.find((c) => c.slug === slug) as ComponentEntry;
-  const { user } = useSession();
   const [copied, setCopied] = useState(false);
-  const [saved, setSaved] = useState<string[]>([]);
   const [toast, setToast] = useState<string | null>(null);
   const [replay, setReplay] = useState(0);
   const timer = useRef<number | undefined>(undefined);
-  const storeKey = user ? `kinetic:saved:${user.provider}:${user.email ?? user.name}` : null;
-
-  useEffect(() => {
-    if (!storeKey) { setSaved([]); return; }
-    try { setSaved(JSON.parse(localStorage.getItem(storeKey) || "[]")); } catch { setSaved([]); }
-  }, [storeKey]);
-
   const flash = (m: string) => {
     setToast(m);
     window.clearTimeout(timer.current);
@@ -53,14 +44,6 @@ export function ComponentDetail({ slug }: { slug: string }) {
     } else flash("Couldn’t copy. Use View source instead.");
   };
 
-  const isSaved = saved.includes(entry.slug);
-  const toggleSave = () => {
-    if (!storeKey) { flash("Sign in to save. Copying never needs an account."); return; }
-    const next = isSaved ? saved.filter((s) => s !== entry.slug) : [...saved, entry.slug];
-    setSaved(next);
-    localStorage.setItem(storeKey, JSON.stringify(next));
-  };
-
   const related = CATALOG.filter((c) => c.category === entry.category && c.slug !== entry.slug);
   const more = related.length >= 3 ? related : [...related, ...CATALOG.filter((c) => c.category !== entry.category)].slice(0, 6);
   const catLink = `/components?c=${entry.category.toLowerCase()}`;
@@ -80,9 +63,7 @@ export function ComponentDetail({ slug }: { slug: string }) {
 
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <h1 className="disp min-w-0 flex-1 text-[28px] font-medium leading-[1.15] tracking-[-0.02em] md:text-[34px]">{entry.name}</h1>
-          <button className={`lib-btn ${isSaved ? "on" : ""}`} aria-pressed={isSaved} onClick={toggleSave}>
-            <Heart size={16} filled={isSaved} />{isSaved ? "Saved" : "Save"}
-          </button>
+          <SaveMenu slug={entry.slug} onMessage={flash} />
           <a className="lib-btn" href={`${LINKS.github}/blob/main/components/${entry.slug}.html`} target="_blank" rel="noreferrer">View source</a>
           <button className="lib-btn" onClick={copy} aria-label={copied ? `Copied ${entry.name}` : `Copy HTML for ${entry.name}`}>
             {copied ? <Tick size={16} /> : <Copy size={16} />}{copied ? "Copied" : "Copy HTML"}

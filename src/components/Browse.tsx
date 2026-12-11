@@ -70,7 +70,7 @@ export function Browse() {
           </nav>
           <div className="flex-none border-t border-border p-3">
             {!ready ? <div className="h-11" /> : user ? (
-              <div className="px-2 text-[13px] leading-[1.4] text-text-2">Signed in as <span className="font-medium text-text">{user.name}</span>. Hit Save on any component to keep it.</div>
+              <div className="flex flex-col gap-2 px-1"><div className="px-1 text-[13px] leading-[1.4] text-text-2">Signed in as <span className="font-medium text-text">{user.name}</span>.</div><Link href="/library" className="lib-btn !flex !h-9 w-full justify-center">Open your library</Link></div>
             ) : (
               <div className="rounded-xl bg-surface-2 p-3">
                 <div className="text-[13px] font-semibold leading-[1.3]">Sign in is optional</div>

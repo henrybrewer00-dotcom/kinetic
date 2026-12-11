@@ -4,19 +4,20 @@ import { useEffect, useRef, useState } from "react";
 import { fileUrl, type ComponentEntry } from "@/lib/catalog";
 
 /** Shows a component file at its real size, scaled down only when the space is smaller. */
-export function ComponentFrame({ entry, maxScale = 1, zoom = 1, fill = false, className = "", interactive = true }: { entry: ComponentEntry; maxScale?: number; zoom?: number; fill?: boolean; className?: string; interactive?: boolean }) {
+export function ComponentFrame({ entry, maxScale = 1, zoom = 1, fill = false, className = "", interactive = true, eager = false }: { entry: ComponentEntry; maxScale?: number; zoom?: number; fill?: boolean; className?: string; interactive?: boolean; eager?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   const [box2, setBox2] = useState<{ w: number; h: number } | null>(null);
-  // only run a preview while it is near the screen, so a page of 50 live components stays smooth
-  const [near, setNear] = useState(false);
+  // load a preview once it gets near the screen and keep it, so scrolling back never shows a blank card.
+  // eager previews (above the fold) are in the server HTML and start loading with the page.
+  const [near, setNear] = useState(eager);
   useEffect(() => {
     const el = box.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: "300px 0px" });
+    if (!el || near) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: "600px 0px" });
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [near]);
 
   useEffect(() => {
     const el = box.current;
@@ -44,7 +45,7 @@ export function ComponentFrame({ entry, maxScale = 1, zoom = 1, fill = false, cl
         title={entry.name}
         width={box2?.w ?? entry.width}
         height={box2?.h ?? entry.height}
-        loading="lazy"
+        loading={eager ? "eager" : "lazy"}
         onLoad={(e) => {
           if (!fill) return;
           try {

@@ -47,7 +47,7 @@ export function SiteNav({ minimal = false, className = "" }: { minimal?: boolean
         </a>
         {!minimal &&
           (user ? (
-            <Link href="/components" className="gb white">
+            <Link href="/library" className="gb white">
               Open library
             </Link>
           ) : (
