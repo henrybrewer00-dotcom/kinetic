@@ -62,7 +62,7 @@ export default function ChangelogPage() {
 
         <Entry date="December 10, 2026" tag="+12 components" title="Backgrounds, text and effects">
           <p>Twelve new components, taking the library to {COMPONENT_COUNT}. There’s also a new gallery to browse them by category, and every component has its own page with a big live preview.</p>
-          <Tiles slugs={["aurora-background", "magnifying-dock", "scramble-text", "border-beam", "spotlight-cards", "gradient-mesh"]} />
+          <Tiles slugs={["aurora-background", "magnifying-dock", "scramble-text", "border-beam", "spotlight-cards", "interactive-dot-grid"]} />
         </Entry>
 
         <Entry date="December 10, 2026" tag="Launch" title="Kinetic is live">
