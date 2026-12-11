@@ -3,6 +3,7 @@ import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MorphCopy } from "@/components/CopyButton";
 import { CardFoot } from "@/components/CardFoot";
+import { Tile } from "@/components/Tile";
 import { ComponentFrame } from "@/components/ComponentFrame";
 import { ArrowRight, ClaudeMark, CursorMark, Github, Tick } from "@/components/Icons";
 import { LINKS } from "@/lib/links";
@@ -109,7 +110,7 @@ export default function Landing() {
               <div className="text-[15px] font-medium">Danger zone</div>
               <div className="mt-0.5 text-[14px] text-text-3">localhost:3000/settings · added in 18s</div>
             </div>
-            <Live slug="hold-to-confirm-button" className="h-[240px]" />
+            <Live slug="hold-to-confirm-button" zoom={3.6} className="h-[130px] pb-2" />
           </div>
         </div>
       </section>
@@ -125,18 +126,7 @@ export default function Landing() {
           </Link>
         </div>
         <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {NEW_CARDS.map((slug) => {
-            const c = bySlug(slug)!;
-            return (
-              <div key={slug} className="mc">
-                <Live slug={slug} className="mp !p-0 h-[240px]" />
-                <div className="mf">
-                  <Link href={`/components/${slug}`} className="font-medium text-text no-underline hover:underline">{c.name}</Link>
-                  <span className="c">{c.category}</span>
-                </div>
-              </div>
-            );
-          })}
+          {NEW_CARDS.map((slug) => <Tile key={slug} entry={bySlug(slug)!} />)}
         </div>
       </section>
 
