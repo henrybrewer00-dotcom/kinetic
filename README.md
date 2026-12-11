@@ -53,11 +53,17 @@ Sign-in is optional, and the site works without it. To turn it on, add these to 
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google Cloud OAuth client. Redirect URI: `<site>/api/auth/google/callback` |
 | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | GitHub OAuth app. Callback URL: `<site>/api/auth/github/callback` |
 
-## Add a component
+## Contributing
 
-1. Design it in [Folio](https://usefolio.sh).
-2. Save the exported HTML as `components/<name>.html`.
-3. Add a line for it to `components/index.json`.
+Want a new component, or a fix to one that exists? Make a PR and I'll take a look.
+
+1. Fork the repo and create a branch.
+2. Add your component as a single HTML file in `components/<name>.html`, with markup, styles and script inline.
+3. Add a line for it to `components/index.json` (slug, name, category, width, height).
+4. Run `npm run dev` and check it at `/components/<name>`.
+5. Open a PR with a short clip or screenshot of it moving.
+
+Bugs and ideas can go in an issue too.
 
 ## License
 
