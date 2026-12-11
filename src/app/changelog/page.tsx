@@ -3,18 +3,29 @@
 import Link from "next/link";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
-import { ComponentFrame } from "@/components/ComponentFrame";
-import { bySlug } from "@/lib/catalog";
+import { Tile } from "@/components/Tile";
+import { bySlug, COMPONENT_COUNT } from "@/lib/catalog";
 import { Github } from "@/components/Icons";
 import { LINKS } from "@/lib/links";
 
-const Tile = ({ name, cat, children }: { name: string; cat: string; children: React.ReactNode }) => (
-  <Link href="/components" className="ctile">
-    <div className="pvw">{children}</div>
-    <div className="ft">{name}<span>{cat}</span></div>
-  </Link>
+// Every entry here maps to commits on main. Keep it that way: no planned work, no invented versions.
+const COMMITS = `${LINKS.github}/commits/main`;
+
+const Tiles = ({ slugs }: { slugs: string[] }) => (
+  <div className="cl-tiles">
+    {slugs.map((s) => bySlug(s)).filter(Boolean).map((e) => <Tile key={e!.slug} entry={e!} />)}
+  </div>
 );
-const card = "w-[150px] max-w-full rounded-xl border border-black/[.06] bg-white p-3";
+
+const Entry = ({ date, tag, title, children }: { date: string; tag: string; title: string; children: React.ReactNode }) => (
+  <section className="ce">
+    <div className="ce-d"><b>{date}</b><span>{tag}</span></div>
+    <div className="min-w-0">
+      <h2>{title}</h2>
+      {children}
+    </div>
+  </section>
+);
 
 export default function ChangelogPage() {
   return (
@@ -24,85 +35,44 @@ export default function ChangelogPage() {
         <div className="relative z-[1] flex flex-col items-center gap-6 px-6 pb-[120px] pt-10 text-center">
           <div>
             <h1 className="disp text-[40px] font-medium leading-[1.05] text-white md:text-[48px]">Changelog</h1>
-            <p className="mt-3 text-[17px] text-white/90">New components every week. Here’s what shipped.</p>
+            <p className="mt-3 text-[17px] text-white/90">What shipped, straight from the commit history.</p>
           </div>
-          <a href={LINKS.releases} target="_blank" rel="noreferrer" className="gb white !h-11 !px-5 !text-[14px]">
-            <Github size={18} />Get release notes on GitHub
+          <a href={COMMITS} target="_blank" rel="noreferrer" className="gb white !h-11 !px-5 !text-[14px]">
+            <Github size={18} />See every commit
           </a>
         </div>
         <div className="sky-fade" />
       </div>
 
       <div className="mx-auto flex w-full max-w-[1040px] flex-col px-6 pb-24">
-        <div className="ce">
-          <div className="ce-d"><b>June 2, 2025</b><span>v1.8.0</span></div>
-          <div>
-            <h2>Invite modal, usage meter and feedback widget</h2>
-            <p>Three components for the boring parts of a SaaS app that people still notice. The invite modal flags bad emails as you paste, the usage meter projects when you’ll hit your limit, and the feedback face morphs as you drag.</p>
-            <div className="ct3">
-              <Tile name="Invite modal" cat="Overlays">
-                <div className={`${card} flex flex-col gap-1.5`}>
-                  <div className="text-[11px] font-medium">Invite to Acme</div>
-                  <div className="h-[18px] rounded-md bg-[#f4f4f4] px-1.5 text-[10px] leading-[18px] text-text-2">leo.park@acme.dev</div>
-                  <div className="h-[18px] rounded-md bg-danger-soft px-1.5 text-[10px] leading-[18px] text-danger">tom@acme</div>
-                  <div className="gb !h-[22px] !rounded-[7px] !p-0 !text-[10px]">Send 3 invites</div>
-                </div>
-              </Tile>
-              <Tile name="Plan usage meter" cat="Data">
-                <div className={card}>
-                  <div className="text-[10px] text-text-3">API calls</div>
-                  <div className="text-[18px] font-semibold tabular-nums tracking-[-0.02em]">8,420</div>
-                  <div className="mt-1.5 flex h-9 items-end gap-[3px]">
-                    {[[30, "#1a6dff"], [40, "#1a6dff"], [48, "#1a6dff"], [60, "#1a6dff"], [70, "#1a6dff"], [84, "#b9d1ff"], [100, "#f4b5af"]].map(([h, c], i) => (
-                      <i key={i} className="flex-1 rounded-sm" style={{ height: `${h}%`, background: c as string }} />
-                    ))}
-                  </div>
-                </div>
-              </Tile>
-              <Tile name="Feedback widget" cat="Feedback">
-                <div className={`${card} flex flex-col items-center gap-2`}>
-                  <div className="text-[10px] font-medium">How’s the new deploy flow?</div>
-                  <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f5c842" /><circle cx="14" cy="16" r="2.4" fill="#141414" /><circle cx="26" cy="16" r="2.4" fill="#141414" /><path d="M13 25c4 4 10 4 14 0" stroke="#141414" strokeWidth="2.4" fill="none" strokeLinecap="round" /></svg>
-                  <div className="h-[3px] w-full rounded-sm" style={{ background: "linear-gradient(90deg,#f5c842 70%,#e6e6e6 70%)" }} />
-                </div>
-              </Tile>
-            </div>
+        <Entry date="December 10, 2026" tag="Polish" title="Smoother previews, livelier components">
+          <p>The gallery only runs the previews you can see, so scrolling through all {COMPONENT_COUNT} stays smooth. Every component now animates in when it scrolls into view, and a few got real upgrades.</p>
+          <div className="fx">
+            {[
+              ["Dot grid", "Bigger swell toward the cursor, and a click sends a ripple across the grid."],
+              ["Popover", "What’s New opens on its own so the preview isn’t an empty box."],
+              ["Empty state", "Hover the card and the folder opens with a page lifting out."],
+              ["Docs", "The table of contents follows your scroll and the numbered steps light up as you reach them."],
+            ].map(([a, b]) => (
+              <div key={a}><em>{a}</em>{b}</div>
+            ))}
           </div>
-        </div>
+          <Tiles slugs={["interactive-dot-grid", "whats-new-popover", "empty-state-with-action"]} />
+        </Entry>
 
-        <div className="ce">
-          <div className="ce-d"><b>May 26, 2025</b><span>v1.7.0</span></div>
-          <div>
-            <h2>Hold to confirm can undo</h2>
-            <p>Once the hold completes, the button steps aside and leaves an Undo behind for five seconds. Hold it below to try.</p>
-            <div className="mt-6 h-[180px] rounded-[20px] border border-border p-1.5">
-              <ComponentFrame entry={bySlug("hold-to-confirm-button")!} className="h-full rounded-[15px]" interactive={false} />
-            </div>
-          </div>
-        </div>
+        <Entry date="December 10, 2026" tag="+12 components" title="Backgrounds, text and effects">
+          <p>Twelve new components, taking the library to {COMPONENT_COUNT}. There’s also a new gallery to browse them by category, and every component has its own page with a big live preview.</p>
+          <Tiles slugs={["aurora-background", "magnifying-dock", "scramble-text", "border-beam", "spotlight-cards", "gradient-mesh"]} />
+        </Entry>
 
-        <div className="ce">
-          <div className="ce-d"><b>May 19, 2025</b><span>mcp 0.4.0</span></div>
-          <div>
-            <h2>The MCP reads your theme</h2>
-            <p>A new <span className="code-i">kinetic.theme</span> tool hands your agent your Tailwind colours, radius and path alias before it writes anything, so components land in your brand instead of ours.</p>
-            <div className="mt-5 overflow-x-auto rounded-2xl border border-border bg-[#fafafa] px-5 py-4">
-              <pre className="code m-0 text-[14px] leading-[1.75]"><span className="p">$</span>{" npx kinetic-mcp@latest\n"}<span className="p">✓ 5 tools: search, get, add, theme, list</span></pre>
-            </div>
-          </div>
-        </div>
+        <Entry date="December 10, 2026" tag="Launch" title="Kinetic is live">
+          <p>The first 39 components, each a single HTML file you can copy without an account. Sign in with Google or GitHub only if you want to save favourites. MIT licensed.</p>
+          <Tiles slugs={["hold-to-confirm-button", "dynamic-island-notification", "odometer-pricing-toggle"]} />
+        </Entry>
 
-        <div className="ce">
-          <div className="ce-d"><b>May 12, 2025</b><span>v1.6.2</span></div>
-          <div>
-            <h2>Fixes and polish</h2>
-            <div className="fx">
-              {[["Odometer", "Digits no longer clip on Safari when the price drops a column."], ["OTP", "Pasting a six digit code from SMS fills every box at once."], ["File tree", "Arrow keys move between rows, and Left folds the parent."], ["Toggles", "Respects your reduced motion setting."]].map(([a, b]) => (
-                <div key={a}><em>{a}</em>{b}</div>
-              ))}
-            </div>
-          </div>
-        </div>
+        <p className="pt-10 text-[15px] text-text-3">
+          Want something in the next entry? <a href={LINKS.github} target="_blank" rel="noreferrer" className="text-accent no-underline">Make a PR</a> and I’ll take a look, or <Link href="/components" className="text-accent no-underline">browse what’s here</Link>.
+        </p>
       </div>
       <SiteFooter />
     </div>
