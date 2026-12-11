@@ -1,10 +1,10 @@
 import { Fragment } from "react";
 
 /** Tiny highlighter: quoted strings, comments and prompts get the design's code colours. */
-export function Code({ src, className = "" }: { src: string; className?: string }) {
-  const parts = src.split(/("[^"\n]*"|\/\/[^\n]*|#[^\n]*|✓[^\n]*|^\$|(?<=\n)\$)/);
+export function Code({ src, className = "", ...rest }: { src: string; className?: string } & React.HTMLAttributes<HTMLPreElement>) {
+  const parts = src.split(/("[^"\n]*"|(?<![:\w])\/\/[^\n]*|#[^\n]*|✓[^\n]*|^\$|(?<=\n)\$)/);
   return (
-    <pre className={`code ${className}`}>
+    <pre className={`code ${className}`} {...rest}>
       {parts.map((p, i) => {
         if (!p) return null;
         if (p.startsWith('"')) return <span key={i} className="s">{p}</span>;
