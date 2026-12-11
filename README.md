@@ -2,7 +2,7 @@
 
 # Kinetic
 
-**39 animated UI components. Each one is a single HTML file.**
+**51 animated UI components. Each one is a single HTML file.**
 
 [usekinetic.vercel.app](https://usekinetic.vercel.app) · [Browse components](https://usekinetic.vercel.app/components) · [MIT](LICENSE)
 
@@ -26,6 +26,9 @@
 
 | Category | Components |
 | --- | --- |
+| Backgrounds | [Aurora Background](components/aurora-background.html) · [Gradient Mesh](components/gradient-mesh.html) · [Interactive Dot Grid](components/interactive-dot-grid.html) |
+| Text | [Shimmer Text](components/shimmer-text.html) · [Scramble Text](components/scramble-text.html) · [Gradient Text](components/gradient-text.html) |
+| Effects | [Logo Marquee](components/logo-marquee.html) · [Border Beam](components/border-beam.html) · [Spotlight Cards](components/spotlight-cards.html) · [Tilt Card](components/tilt-card.html) · [Magnifying Dock](components/magnifying-dock.html) · [Hero Block](components/hero-block.html) |
 | Buttons | [Odometer Pricing Toggle](components/odometer-pricing-toggle.html) · [Hold-to-Confirm Button](components/hold-to-confirm-button.html) · [Morphing Copy Button](components/morphing-copy-button.html) · [Toggles with Personality](components/toggles-with-personality.html) |
 | Inputs | [OTP Code Input](components/otp-code-input.html) · [Password Strength Meter](components/password-strength-meter.html) · [Scrubbable Number Input](components/scrubbable-number-input.html) · [Expanding Search Bar](components/expanding-search-bar.html) · [Glowing Border Input](components/glowing-border-input.html) · [File Upload Dropzone](components/file-upload-dropzone.html) · [Date Range Picker](components/date-range-picker.html) · [Multi-select Tag Input](components/multi-select-tag-input.html) · [Inline Edit Field](components/inline-edit-field.html) · [Avatar Upload with Crop](components/avatar-upload-with-crop.html) · [Phone Number Input](components/phone-number-input.html) |
 | Data | [Agent Run Stack](components/agent-run-stack.html) · [Avatar Stack](components/avatar-stack.html) · [Plan Usage Meter](components/plan-usage-meter.html) · [Data Table](components/data-table.html) · [Kanban Board](components/kanban-board.html) · [Event Calendar](components/event-calendar.html) · [Roadmap Timeline](components/roadmap-timeline.html) · [Activity Feed](components/activity-feed.html) · [Feature Request Board](components/feature-request-board.html) |
