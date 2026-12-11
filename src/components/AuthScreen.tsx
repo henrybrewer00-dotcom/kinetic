@@ -42,7 +42,7 @@ export function AuthScreen({ mode }: { mode: "signup" | "signin" }) {
   return (
     <div className="relative flex min-h-svh flex-col items-center overflow-hidden text-text" style={{ background: "#8db8ea var(--sky-img) center top / max(100%, 1440px) auto no-repeat" }}>
       <nav className="relative z-[1] flex h-[72px] w-full shrink-0 items-center justify-between px-6 text-white md:px-10">
-        <Link href="/" className="flex items-center gap-[9px] text-white no-underline"><span className="grid size-[30px] place-items-center rounded-[8px] bg-[#0a0a0a] text-white"><Logo size={20} /></span><span className="disp text-[18px] font-semibold leading-none">kinetic</span></Link>
+        <Link href="/" className="flex items-center gap-[9px] text-white no-underline"><span className="grid size-[30px] place-items-center rounded-[8px] bg-[#1d4ed8] text-white"><Logo size={20} /></span><span className="disp text-[18px] font-semibold leading-none">kinetic</span></Link>
         <Link href="/" className="flex items-center gap-1.5 text-[14px] text-white/90 no-underline"><ArrowLeft />Back to site</Link>
       </nav>
 
