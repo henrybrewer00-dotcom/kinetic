@@ -1,6 +1,6 @@
 import index from "../../components/index.json";
 
-export type ComponentEntry = { slug: string; name: string; category: string; width: number; height: number };
+export type ComponentEntry = { slug: string; name: string; category: string; width: number; height: number; tags?: string };
 
 /** Every component in components/. Counts on the site come from here. */
 export const CATALOG: ComponentEntry[] = index;
