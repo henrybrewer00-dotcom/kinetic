@@ -8,20 +8,36 @@
     "tags": "hero background gradient glow northern lights animated canvas"
   },
   {
-    "slug": "gradient-mesh",
-    "name": "Gradient Mesh",
-    "category": "Backgrounds",
-    "width": 640,
-    "height": 440,
-    "tags": "hero background blobs colors soft moving gradient"
-  },
-  {
     "slug": "interactive-dot-grid",
     "name": "Interactive Dot Grid",
     "category": "Backgrounds",
     "width": 640,
     "height": 440,
     "tags": "background dots cursor hover grid pattern"
+  },
+  {
+    "slug": "dither-field",
+    "name": "Dither Field",
+    "category": "Backgrounds",
+    "width": 640,
+    "height": 440,
+    "tags": "hero background dither pixel noise webgl shader animated cursor ripple dark"
+  },
+  {
+    "slug": "silk-flow",
+    "name": "Silk Flow",
+    "category": "Backgrounds",
+    "width": 640,
+    "height": 440,
+    "tags": "hero background silk fabric gradient shader webgl flowing glossy dark"
+  },
+  {
+    "slug": "ascii-field",
+    "name": "ASCII Field",
+    "category": "Backgrounds",
+    "width": 640,
+    "height": 440,
+    "tags": "hero background ascii text characters matrix glitch terminal cursor dark"
   },
   {
     "slug": "shimmer-text",
