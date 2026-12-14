@@ -57,7 +57,7 @@ const TOOLS = [
 
 const FAQ = [
   ["Does it send my code anywhere?", "No. The server runs on your machine and only downloads component files from usekinetic.vercel.app. It never reads your project. add_component writes the one file you asked for, plus any images it uses."],
-  ["Do I need an account?", "No. The MCP, Copy HTML and the GitHub repo all work without one. An account only keeps the components you save."],
+  ["Do I need an account?", "No. Kinetic has no accounts at all. The MCP server, Copy HTML, Download and the GitHub repo are all free, and anything you save stays on your computer."], ["Is the MCP server free?", "Yes, completely. No key, no sign up, no usage limits. It is MIT licensed and runs on your machine."],
   ["I use React, not plain HTML. Does it still work?", "Yes. Each component is one HTML file with its CSS and JS inside. Ask your agent to turn it into a React, Vue or Svelte component. get_component gives it the full source to work from."],
   ["How do I update a component?", "Ask your agent to add it again with overwrite on. That replaces your copy, so commit your edits first."],
 ];
