@@ -3,6 +3,12 @@
 Lets your coding agent search, read and add [Kinetic](https://usekinetic.vercel.app) components.
 
 ```
+claude mcp add --transport http kinetic https://usekinetic.vercel.app/mcp
+```
+
+That's the hosted server, nothing to install. This folder is the local version, if you'd rather run it on your machine:
+
+```bash
 claude mcp add kinetic -- npx -y --allow-remote=all https://usekinetic.vercel.app/kinetic-mcp.tgz
 ```
 
