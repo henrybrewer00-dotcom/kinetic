@@ -45,6 +45,11 @@ export default function ChangelogPage() {
       </div>
 
       <div className="mx-auto flex w-full max-w-[1040px] flex-col px-6 pb-24">
+        <Entry date="December 13, 2026" tag="No accounts" title="No sign up, three new backgrounds">
+          <p>Sign in is gone. Everything is free with no account: copy, download, or save components into folders that live on your computer. Every component page has a Download button for the .html file. Three new backgrounds landed, and Gradient Mesh was retired.</p>
+          <Tiles slugs={["dither-field", "silk-flow", "ascii-field"]} />
+        </Entry>
+
         <Entry date="December 10, 2026" tag="Polish" title="Smoother previews, livelier components">
           <p>The gallery only runs the previews you can see, so scrolling through all {COMPONENT_COUNT} stays smooth. Every component now animates in when it scrolls into view, and a few got real upgrades.</p>
           <div className="fx">
