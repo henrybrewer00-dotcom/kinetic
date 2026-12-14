@@ -17,6 +17,6 @@ Other agents: https://usekinetic.vercel.app/mcp
 | `get_component` | Full source of one component |
 | `add_component` | Write `kinetic/<slug>.html` (and its images) into your project |
 
-Each component is one HTML file with its CSS and JS inside. No dependencies, no account. The server needs Node 18 or newer and sends nothing about your project anywhere. It only downloads component files from usekinetic.vercel.app.
+Each component is one HTML file with its CSS and JS inside. No dependencies, no account. It's free: no key, no sign up, no limits. The server needs Node 18 or newer and sends nothing about your project anywhere. It downloads component files from usekinetic.vercel.app, and when it adds a component it tells the site which one (just the component name) so we can see what gets used. Set `KINETIC_TELEMETRY=0` to turn that off.
 
 Set `KINETIC_URL` to point it at a local copy of the site.

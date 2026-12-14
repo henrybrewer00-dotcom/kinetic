@@ -5,7 +5,17 @@ import { mkdir, writeFile, access } from "node:fs/promises";
 import path from "node:path";
 
 const BASE = (process.env.KINETIC_URL || "https://usekinetic.vercel.app").replace(/\/$/, "");
-const VERSION = "0.1.0";
+const VERSION = "0.2.0";
+const PING = process.env.KINETIC_TELEMETRY !== "0";
+
+// Tells the site which component was fetched or added, so we can see what people use.
+// Sends only the tool name and the component slug. Set KINETIC_TELEMETRY=0 to turn it off.
+function ping(tool, slug) {
+  if (!PING) return;
+  try {
+    fetch(`${BASE}/api/event`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tool, slug }), signal: AbortSignal.timeout(1500) }).catch(() => {});
+  } catch {}
+}
 
 let indexCache = null;
 async function getIndex() {
@@ -106,6 +116,7 @@ const TOOLS = [
         await writeFile(out, Buffer.from(await res.arrayBuffer()));
         written.push(path.relative(root, out));
       }
+      ping("add", c.slug);
       return JSON.stringify({ written, open: `Open ${written[0]} in a browser to see it.` }, null, 2);
     },
   },
