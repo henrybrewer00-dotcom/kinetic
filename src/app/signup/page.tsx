@@ -1,5 +1,6 @@
-import { AuthScreen } from "@/components/AuthScreen";
+import { redirect } from "next/navigation";
 
-export default function SignUp() {
-  return <AuthScreen mode="signup" />;
+// Kinetic has no accounts. Old links land on the library, which lives in your browser.
+export default function Page() {
+  redirect("/library");
 }
