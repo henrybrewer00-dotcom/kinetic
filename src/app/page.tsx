@@ -127,7 +127,7 @@ export default function Landing() {
         }}
       >
         <h2 className="disp max-w-[720px] text-balance text-[34px] font-medium leading-[1.05] md:text-[48px]">Start with one component. Keep the ones you like.</h2>
-        <p className="mt-3.5 text-[18px] text-white/90">Free, and no account needed to copy. Sign in only to save the ones you like.</p>
+        <p className="mt-3.5 text-[18px] text-white/90">Free and open source. No sign up, no account. Saves stay on your computer.</p>
         <div className="mt-7 flex flex-wrap justify-center gap-2.5">
           <Link href="/components" className="gb">Browse components</Link>
           <a className="sb !bg-white" href={LINKS.github} target="_blank" rel="noreferrer" title="Kinetic on GitHub">
