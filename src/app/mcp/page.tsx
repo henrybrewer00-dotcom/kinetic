@@ -21,8 +21,8 @@ const AGENTS = [
     id: "cursor",
     label: "Cursor",
     icon: <CursorMark />,
-    copy: `{ "mcpServers": { "kinetic": { "command": "npx", "args": ["-y", "--allow-remote=all", "${MCP_URL}"] } } }`,
-    code: `// .cursor/mcp.json\n{\n  "mcpServers": {\n    "kinetic": {\n      "command": "npx",\n      "args": ["-y", "--allow-remote=all", "${MCP_URL}"]\n    }\n  }\n}`,
+    copy: `{ "mcpServers": { "kinetic": { "url": "${MCP_URL}" } } }`,
+    code: `// .cursor/mcp.json\n{\n  "mcpServers": {\n    "kinetic": {\n      "url": "${MCP_URL}"\n    }\n  }\n}`,
   },
   {
     id: "codex",
@@ -32,8 +32,8 @@ const AGENTS = [
         <path d="M508.749 317.399c8.028-30.085.242-63.515-23.36-87.117-23.601-23.601-57.029-31.387-87.116-23.359-22.042-21.995-54.883-31.967-87.125-23.327-32.242 8.638-55.698 33.696-63.788 63.765-30.069 8.09-55.127 31.549-63.765 63.788-8.638 32.242 1.332 65.083 23.329 87.125-8.028 30.085-.241 63.515 23.36 87.117 23.601 23.601 57.029 31.388 87.117 23.359 22.041 21.995 54.885 31.967 87.124 23.329 32.242-8.638 55.698-33.695 63.788-63.764 30.07-8.091 55.127-31.549 63.765-63.789s-1.331-65.083-23.329-87.124z" />
       </svg>
     ),
-    copy: `[mcp_servers.kinetic]\ncommand = "npx"\nargs = ["-y", "--allow-remote=all", "${MCP_URL}"]`,
-    code: `# ~/.codex/config.toml\n[mcp_servers.kinetic]\ncommand = "npx"\nargs = ["-y", "--allow-remote=all", "${MCP_URL}"]`,
+    copy: `[mcp_servers.kinetic]\nurl = "${MCP_URL}"`,
+    code: `# ~/.codex/config.toml\n[mcp_servers.kinetic]\nurl = "${MCP_URL}"`,
   },
   {
     id: "zed",
@@ -43,8 +43,8 @@ const AGENTS = [
         <path fill="#141414" fillRule="evenodd" d="M9 6a3 3 0 0 0-3 3v66H0V9a9 9 0 0 1 9-9h80.379c4.009 0 6.016 4.847 3.182 7.682L43.055 57.187H57V51h6v7.688a4.5 4.5 0 0 1-4.5 4.5H37.055L26.743 73.5H73.5V36h6v37.5a6 6 0 0 1-6 6H20.743L10.243 90H87a3 3 0 0 0 3-3V21h6v66a9 9 0 0 1-9 9H6.621c-4.009 0-6.016-4.847-3.182-7.682L52.757 39H39v6h-6v-7.5a4.5 4.5 0 0 1 4.5-4.5h21.257l10.5-10.5H22.5V60h-6V22.5a6 6 0 0 1 6-6h52.757L85.757 6H9Z" clipRule="evenodd" />
       </svg>
     ),
-    copy: `"context_servers": { "kinetic": { "command": "npx", "args": ["-y", "--allow-remote=all", "${MCP_URL}"] } }`,
-    code: `// settings.json\n"context_servers": {\n  "kinetic": {\n    "command": "npx",\n    "args": ["-y", "--allow-remote=all", "${MCP_URL}"]\n  }\n}`,
+    copy: `"context_servers": { "kinetic": { "command": "npx", "args": ["-y", "mcp-remote", "${MCP_URL}"] } }`,
+    code: `// settings.json\n"context_servers": {\n  "kinetic": {\n    "command": "npx",\n    "args": ["-y", "mcp-remote", "${MCP_URL}"]\n  }\n}`,
   },
 ];
 
@@ -56,8 +56,8 @@ const TOOLS = [
 ];
 
 const FAQ = [
-  ["Does it send my code anywhere?", "No. The server runs on your machine and only downloads component files from usekinetic.vercel.app. It never reads your project. add_component writes the one file you asked for, plus any images it uses."],
-  ["Do I need an account?", "No. Kinetic has no accounts at all. The MCP server, Copy HTML, Download and the GitHub repo are all free, and anything you save stays on your computer."], ["Is the MCP server free?", "Yes, completely. No key, no sign up, no usage limits. It is MIT licensed and runs on your machine."],
+  ["Does it send my code anywhere?", "No. The server only hands your agent component files. It never sees your project: your agent writes the file itself. The server only learns which component was asked for."],
+  ["Do I need an account?", "No. Kinetic has no accounts at all. The MCP server, Copy HTML, Download and the GitHub repo are all free, and anything you save stays on your computer."], ["Is the MCP server free?", "Yes, completely. No key, no sign up, no usage limits, nothing to install. It is MIT licensed."],
   ["I use React, not plain HTML. Does it still work?", "Yes. Each component is one HTML file with its CSS and JS inside. Ask your agent to turn it into a React, Vue or Svelte component. get_component gives it the full source to work from."],
   ["How do I update a component?", "Ask your agent to add it again with overwrite on. That replaces your copy, so commit your edits first."],
 ];
@@ -87,7 +87,7 @@ export default function McpPage() {
         <SiteNav />
         <div className="flex flex-col items-center px-4 pt-12 text-center md:pt-[72px]">
           <h1 className="disp max-w-[760px] text-balance text-[38px] font-medium leading-[1.05] text-white md:text-[56px]">Your agent already knows every component</h1>
-          <p className="mt-5 max-w-[600px] text-balance text-[17px] leading-[1.5] text-white/90 md:text-[19px]">Kinetic MCP lets your coding agent search, read and add all {COMPONENT_COUNT} components. It runs on your machine and costs nothing.</p>
+          <p className="mt-5 max-w-[600px] text-balance text-[17px] leading-[1.5] text-white/90 md:text-[19px]">Kinetic MCP lets your coding agent search, read and add all {COMPONENT_COUNT} components. It’s one URL, free, and there’s nothing to install.</p>
           <div className="relative z-[1] mb-[72px] mt-12 w-full max-w-[760px] rounded-[28px] border border-white/80 bg-white p-2 text-left shadow-[0_1px_2px_rgba(10,40,90,.06),0_10px_24px_-12px_rgba(10,40,90,.18)]">
             <div className="ag-seg" role="tablist" aria-label="Coding agent" onKeyDown={onTabKey}>
               <div className="ag-ind" style={{ transform: `translateX(${agIdx * 100}%)` }} />
@@ -106,7 +106,7 @@ export default function McpPage() {
               </div>
               <CopyButton text={current.copy} />
             </div>
-            <div className="mx-2 mb-2 flex min-h-11 items-center gap-2 rounded-2xl bg-[#fafafa] px-4 py-2 text-[13px] text-text-3"><Info />Restart your agent after adding it. Needs Node 18 or newer.</div>
+            <div className="mx-2 mb-2 flex min-h-11 items-center gap-2 rounded-2xl bg-[#fafafa] px-4 py-2 text-[13px] text-text-3"><Info />Restart your agent after adding it. Nothing to install, no key.</div>
           </div>
         </div>
         <div className="sky-fade !h-[260px]" />
