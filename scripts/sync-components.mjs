@@ -22,7 +22,7 @@ const lines = [
   "",
   "## Use it",
   "",
-  `- Install the MCP server (free, no key): \`claude mcp add kinetic -- npx -y --allow-remote=all ${SITE}/kinetic-mcp.tgz\``,
+  `- MCP server (free, no key, hosted): ${SITE}/mcp  (Claude Code: \`claude mcp add --transport http kinetic ${SITE}/mcp\`)`,
   `- Raw component file: ${SITE}/c/<slug>.html`,
   `- Component index (JSON): ${SITE}/c/index.json`,
   `- MCP setup for Cursor, Codex and Zed: ${SITE}/mcp`,
