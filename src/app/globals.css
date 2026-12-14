@@ -459,3 +459,8 @@ button { font-family: inherit; }
 @keyframes smIn { from { opacity: 0; transform: translateY(-4px) scale(.97); } }
 .sm-item { display: flex; width: 100%; align-items: center; gap: 9px; height: 34px; padding: 0 10px; border-radius: 9px; font-size: 14px; color: var(--text); cursor: pointer; }
 .sm-item:hover { background: var(--surface-2); }
+
+/* long install command: scroll sideways inside the box instead of pushing the page wider */
+.cp-row { max-width: 100%; min-width: 0; }
+.cp-code { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.cp-code::-webkit-scrollbar { display: none; }

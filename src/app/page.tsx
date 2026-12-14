@@ -29,10 +29,10 @@ export default function Landing() {
           <p className="mt-7 max-w-[660px] text-balance text-[17px] leading-[1.5] text-white/90 md:text-[19px]">
             {COMPONENT_COUNT} components you copy into your app and change however you like. A free MCP server lets your coding agent find and add them for you.
           </p>
-          <div className="mt-11 flex flex-wrap justify-center gap-3">
+          <div className="mt-11 flex w-full flex-wrap justify-center gap-3">
             <Link href="/components" className="gb">Browse components</Link>
             <div className="cp-row">
-              <span className="cp-code" title={MCP_CMD}><b>$</b> claude mcp add --transport http kinetic usekinetic.vercel.app/mcp</span>
+              <span className="cp-code" title={MCP_CMD}><b>$</b> {MCP_CMD}</span>
               <MorphCopy text={MCP_CMD} />
             </div>
           </div>
