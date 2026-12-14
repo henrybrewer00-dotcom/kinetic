@@ -14,7 +14,7 @@
 
 - **`components/`**: one `.html` file per component, with its markup, styles and behaviour in that file. Open any of them straight in a browser.
 - **`components/index.json`**: name, category, size and search tags of every component.
-- **`mcp/`**: the MCP server. The build packs it into `public/kinetic-mcp.tgz`.
+- **`mcp/`**: a local (stdio) version of the MCP server. The hosted one at `/mcp` lives in `src/app/api/mcp`.
 - **`src/`**: the Next.js site with the landing page, component browser, library, docs and MCP page.
 
 ## Use a component
@@ -28,7 +28,7 @@
 The MCP server in [`mcp/`](mcp) gives Claude Code, Cursor, Codex and Zed four tools: search, list, get and add.
 
 ```bash
-claude mcp add kinetic -- npx -y --allow-remote=all https://usekinetic.vercel.app/kinetic-mcp.tgz
+claude mcp add --transport http kinetic https://usekinetic.vercel.app/mcp
 ```
 
 Setup for the other agents is on [usekinetic.vercel.app/mcp](https://usekinetic.vercel.app/mcp). It runs locally, needs Node 18 or newer, and only downloads component files from the site.
