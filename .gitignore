@@ -8,4 +8,5 @@ next-env.d.ts
 .DS_Store
 
 /public/c
-/public/kinetic-mcp.tgz
+/public/dl
+/public/llms.txt
