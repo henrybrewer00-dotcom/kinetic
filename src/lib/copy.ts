@@ -49,3 +49,22 @@ export async function copyText(text: string | Promise<string>) {
 export function trackCopy(component: string, kind: "html" | "agent", where: string) {
   track("copy", { component, kind: `${kind} · ${where}` });
 }
+
+/** Saves the component as <slug>.html on the visitor's computer and counts the download. */
+export async function downloadFile(slug: string, where: "page" | "home" | "library") {
+  try {
+    const html = await getSource(slug);
+    const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${slug}.html`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    track("download", { slug, where });
+    return true;
+  } catch {
+    return false;
+  }
+}

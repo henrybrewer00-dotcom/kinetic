@@ -1,59 +1,54 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { useSession } from "@/components/SessionProvider";
 import { bySlug } from "@/lib/catalog";
 
 export type Folder = { id: string; name: string };
 export type Item = { slug: string; folder: string | null; at: number };
 export type Lib = { folders: Folder[]; items: Item[] };
 
+const KEY = "kinetic:library";
 const EMPTY: Lib = { folders: [], items: [] };
 const EVT = "kinetic:library";
 
-function read(key: string): Lib {
+function read(): Lib {
   try {
-    const raw = JSON.parse(localStorage.getItem(key) || "null");
+    const raw = JSON.parse(localStorage.getItem(KEY) || "null");
     if (!raw) return EMPTY;
-    // older saves were a plain list of slugs
-    if (Array.isArray(raw)) return { folders: [], items: raw.filter((s) => typeof s === "string").map((slug, i) => ({ slug, folder: null, at: i })) };
     return { folders: Array.isArray(raw.folders) ? raw.folders : [], items: Array.isArray(raw.items) ? raw.items : [] };
   } catch {
     return EMPTY;
   }
 }
 
-/** The signed-in user's saved components and folders. Stored in this browser. */
+/** Saved components and folders. No account: everything is stored on this computer, in this browser. */
 export function useLibrary() {
-  const { user, ready } = useSession();
-  const key = user ? `kinetic:saved:${user.provider}:${user.email ?? user.name}` : null;
   const [lib, setLib] = useState<Lib>(EMPTY);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (!key) { setLib(EMPTY); return; }
-    const load = () => setLib(read(key));
+    const load = () => setLib(read());
     load();
-    const onStorage = (e: StorageEvent) => { if (e.key === key) load(); };
+    setReady(true);
+    const onStorage = (e: StorageEvent) => { if (e.key === KEY) load(); };
     window.addEventListener("storage", onStorage);
     window.addEventListener(EVT, load);
     return () => { window.removeEventListener("storage", onStorage); window.removeEventListener(EVT, load); };
-  }, [key]);
+  }, []);
 
   const write = useCallback((fn: (l: Lib) => Lib) => {
-    if (!key) return;
-    const next = fn(read(key));
+    const next = fn(read());
     next.items = next.items.filter((i) => bySlug(i.slug));
-    localStorage.setItem(key, JSON.stringify(next));
+    localStorage.setItem(KEY, JSON.stringify(next));
     setLib(next);
     window.dispatchEvent(new Event(EVT));
-  }, [key]);
+  }, []);
 
   const itemOf = (slug: string) => lib.items.find((i) => i.slug === slug);
 
   return {
     lib,
     ready,
-    signedIn: !!user,
     isSaved: (slug: string) => !!itemOf(slug),
     folderOf: (slug: string) => itemOf(slug)?.folder ?? null,
     save: (slug: string, folder: string | null = null) =>
