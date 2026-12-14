@@ -15,7 +15,7 @@
 - **`components/`**: one `.html` file per component, with its markup, styles and behaviour in that file. Open any of them straight in a browser.
 - **`components/index.json`**: name, category, size and search tags of every component.
 - **`mcp/`**: the MCP server. The build packs it into `public/kinetic-mcp.tgz`.
-- **`src/`**: the Next.js site with the landing page, component browser, docs and sign-in.
+- **`src/`**: the Next.js site with the landing page, component browser, library, docs and MCP page.
 
 ## Use a component
 
@@ -56,13 +56,7 @@ npm run dev        # http://localhost:3000
 
 `npm run dev` and `npm run build` copy `components/` into `public/c/` first, so the site serves the same files you see in the repo.
 
-Sign-in is optional, and the site works without it. To turn it on, add these to `.env.local` or to your Vercel project:
-
-| Variable | Where it comes from |
-| --- | --- |
-| `AUTH_SECRET` | Any long random string, e.g. `openssl rand -base64 32` |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google Cloud OAuth client. Redirect URI: `<site>/api/auth/google/callback` |
-| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | GitHub OAuth app. Callback URL: `<site>/api/auth/github/callback` |
+There are no accounts. The library (saved components and folders) is stored in the visitor's browser.
 
 ## Contributing
 
