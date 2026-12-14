@@ -7,7 +7,6 @@ export const LINKS = {
   request: `https://github.com/${REPO}/issues/new?labels=component-request&title=Component%20request%3A%20`,
 };
 
-/** The MCP server is packed into the site at build time (see scripts/sync-components.mjs). */
-export const MCP_URL = "https://usekinetic.vercel.app/kinetic-mcp.tgz";
-/** npm 12 refuses URL packages unless --allow-remote is set; older npm ignores the flag. */
-export const MCP_CMD = `claude mcp add kinetic -- npx -y --allow-remote=all ${MCP_URL}`;
+/** The hosted MCP server. Free, no key. */
+export const MCP_URL = "https://usekinetic.vercel.app/mcp";
+export const MCP_CMD = `claude mcp add --transport http kinetic ${MCP_URL}`;
