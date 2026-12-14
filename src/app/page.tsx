@@ -32,7 +32,7 @@ export default function Landing() {
           <div className="mt-11 flex flex-wrap justify-center gap-3">
             <Link href="/components" className="gb">Browse components</Link>
             <div className="cp-row">
-              <span className="cp-code" title={MCP_CMD}><b>$</b> claude mcp add kinetic</span>
+              <span className="cp-code" title={MCP_CMD}><b>$</b> claude mcp add --transport http kinetic usekinetic.vercel.app/mcp</span>
               <MorphCopy text={MCP_CMD} />
             </div>
           </div>
@@ -78,7 +78,7 @@ export default function Landing() {
             Add it once. Then ask for what you need in plain words, and your agent finds the right component, pulls the source and fits it to your code.
           </p>
           <div className="mt-7 flex flex-col rounded-2xl bg-[#f6f6f6] px-[18px] py-1">
-            {["Free, MIT licensed, runs on your machine", "One HTML file per component, no dependencies", "New components show up the day they ship"].map((t, i) => (
+            {["Free and MIT licensed, nothing to install", "One HTML file per component, no dependencies", "New components show up the day they ship"].map((t, i) => (
               <div key={t} className={`flex h-[52px] items-center gap-3 text-[15px] ${i < 2 ? "border-b border-[#ebebeb]" : ""}`}>
                 <Tick size={18} className="text-text-2" />
                 {t}
