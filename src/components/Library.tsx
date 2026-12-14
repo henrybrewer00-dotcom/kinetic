@@ -32,17 +32,7 @@ export function Library() {
         <SiteNav className="!h-[60px] !px-5" />
       </div>
 
-      {!L.ready ? null : !L.signedIn ? (
-        <main className="mx-auto flex max-w-[460px] flex-col items-center px-6 pt-28 text-center">
-          <span className="grid size-12 place-items-center rounded-2xl bg-surface-2 text-text-2"><Heart size={22} /></span>
-          <h1 className="disp mt-5 text-[28px] font-medium tracking-[-0.02em]">Your library</h1>
-          <p className="mt-2 text-[15.5px] leading-[1.5] text-text-2">Sign in to save components and sort them into folders. Copying never needs an account.</p>
-          <div className="mt-6 flex gap-2.5">
-            <Link href="/signin" className="gb">Sign in</Link>
-            <Link href="/components" className="lib-btn !h-[44px] !rounded-xl !px-4">Browse components</Link>
-          </div>
-        </main>
-      ) : (
+      {!L.ready ? null : (
         <div className="flex">
           <aside className="sticky top-[60px] hidden h-[calc(100svh-60px)] w-[248px] flex-none flex-col border-r border-border px-3 py-3 md:flex">
             <button className={`side-item ${sel === null ? "on" : ""}`} onClick={() => setSel(null)}>
@@ -62,7 +52,7 @@ export function Library() {
             ) : (
               <button className="side-item" onClick={() => setNaming(true)}><Plus size={16} /><span className="flex-1 text-left">New folder</span></button>
             )}
-            <p className="mt-auto px-2.5 text-[12.5px] leading-[1.45] text-text-3">Your library is kept in this browser.</p>
+            <p className="mt-auto px-2.5 text-[12.5px] leading-[1.45] text-text-3">Saved on this computer, in this browser. No account needed.</p>
           </aside>
 
           <main className="min-w-0 flex-1 px-4 pb-24 pt-6 md:px-8">

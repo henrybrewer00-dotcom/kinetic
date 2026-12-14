@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Github, Logo } from "./Icons";
-import { useSession } from "./SessionProvider";
 import { LINKS } from "@/lib/links";
 
 const NAV = [
@@ -17,7 +16,6 @@ const NAV = [
 /** White-on-sky top navigation shared by the landing, MCP, docs and changelog pages. */
 export function SiteNav({ minimal = false, className = "" }: { minimal?: boolean; className?: string }) {
   const path = usePathname();
-  const { user } = useSession();
   const [menu, setMenu] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
   useEffect(() => setMenu(false), [path]);
@@ -46,20 +44,14 @@ export function SiteNav({ minimal = false, className = "" }: { minimal?: boolean
           <span>GitHub</span>
         </a>
         {!minimal &&
-          (user ? (
-            <Link href="/library" className="gb white">
-              Open library
+          <>
+            <Link href="/library" className={`nl hidden sm:block ${path === "/library" ? "on" : ""}`}>
+              Library
             </Link>
-          ) : (
-            <>
-              <Link href="/signin" className="nl hidden sm:block">
-                Sign in
-              </Link>
-              <Link href="/components" className="gb white">
-                Get started
-              </Link>
-            </>
-          ))}
+            <Link href="/components" className="gb white">
+              Get started
+            </Link>
+          </>}
         <button
           ref={menuBtn}
           className="nl flex h-[38px] w-[38px] items-center justify-center !p-0 md:hidden"
@@ -79,7 +71,7 @@ export function SiteNav({ minimal = false, className = "" }: { minimal?: boolean
             <Link key={n.href} href={n.href} className={`mnav-i ${path === n.href ? "on" : ""}`} aria-current={path === n.href ? "page" : undefined}>{n.label}</Link>
           ))}
           <a className="mnav-i" href={LINKS.github} target="_blank" rel="noreferrer">GitHub</a>
-          {!user && <Link href="/signin" className="mnav-i">Sign in</Link>}
+          <Link href="/library" className="mnav-i">Library</Link>
         </div>
       )}
     </nav>

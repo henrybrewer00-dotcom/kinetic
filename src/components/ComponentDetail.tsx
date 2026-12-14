@@ -9,7 +9,7 @@ import { CATALOG, type ComponentEntry } from "@/lib/catalog";
 import { LINKS } from "@/lib/links";
 import { ArrowLeft, Copy, Tick } from "./Icons";
 import { SaveMenu } from "./SaveMenu";
-import { agentPrompt, copyText, getSource, trackCopy } from "@/lib/copy";
+import { agentPrompt, copyText, downloadFile, getSource, trackCopy } from "@/lib/copy";
 
 export function ComponentDetail({ slug }: { slug: string }) {
   const entry = CATALOG.find((c) => c.slug === slug) as ComponentEntry;
@@ -65,6 +65,10 @@ export function ComponentDetail({ slug }: { slug: string }) {
           <h1 className="disp min-w-0 flex-1 text-[28px] font-medium leading-[1.15] tracking-[-0.02em] md:text-[34px]">{entry.name}</h1>
           <SaveMenu slug={entry.slug} onMessage={flash} />
           <a className="lib-btn" href={`${LINKS.github}/blob/main/components/${entry.slug}.html`} target="_blank" rel="noreferrer">View source</a>
+          <button className="lib-btn" onClick={async () => { if (await downloadFile(entry.slug, "page")) flash(`Downloaded ${entry.slug}.html`); else flash("Couldn’t download. Use View source instead."); }} aria-label={`Download ${entry.name} as an HTML file`}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" /></svg>
+            Download
+          </button>
           <button className="lib-btn" onClick={copy} aria-label={copied ? `Copied ${entry.name}` : `Copy HTML for ${entry.name}`}>
             {copied ? <Tick size={16} /> : <Copy size={16} />}{copied ? "Copied" : "Copy HTML"}
           </button>

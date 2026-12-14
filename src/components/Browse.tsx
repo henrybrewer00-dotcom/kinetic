@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SiteNav } from "./SiteNav";
 import { Tile } from "./Tile";
-import { useSession } from "./SessionProvider";
 import { CATALOG, CATEGORIES, COMPONENT_COUNT, countIn } from "@/lib/catalog";
 import { LINKS } from "@/lib/links";
 import { ArrowRight, CatIcon, Search } from "./Icons";
@@ -12,7 +11,6 @@ import { ArrowRight, CatIcon, Search } from "./Icons";
 const slugOf = (c: string) => c.toLowerCase();
 
 export function Browse() {
-  const { user, ready } = useSession();
   const [cat, setCat] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const search = useRef<HTMLInputElement>(null);
@@ -69,15 +67,11 @@ export function Browse() {
             ))}
           </nav>
           <div className="flex-none border-t border-border p-3">
-            {!ready ? <div className="h-11" /> : user ? (
-              <div className="flex flex-col gap-2 px-1"><div className="px-1 text-[13px] leading-[1.4] text-text-2">Signed in as <span className="font-medium text-text">{user.name}</span>.</div><Link href="/library" className="lib-btn !flex !h-9 w-full justify-center">Open your library</Link></div>
-            ) : (
-              <div className="rounded-xl bg-surface-2 p-3">
-                <div className="text-[13px] font-semibold leading-[1.3]">Sign in is optional</div>
-                <p className="mt-0.5 text-[12.5px] leading-[1.4] text-text-2">Copy anything without an account. Sign in to save favourites.</p>
-                <Link href="/signin" className="lib-btn mt-2.5 !flex !h-9 w-full justify-center !bg-white">Sign in</Link>
-              </div>
-            )}
+            <div className="rounded-xl bg-surface-2 p-3">
+              <div className="text-[13px] font-semibold leading-[1.3]">No sign up, ever</div>
+              <p className="mt-0.5 text-[12.5px] leading-[1.4] text-text-2">Copy, download or save anything. Saves stay on this computer.</p>
+              <Link href="/library" className="lib-btn mt-2.5 !flex !h-9 w-full justify-center !bg-white">Your library</Link>
+            </div>
           </div>
         </aside>
 

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLibrary } from "@/lib/library";
 import { Heart, Plus, Tick } from "./Icons";
 
-/** Save button with a folder picker. Saving needs an account; copying never does. */
+/** Save button with a folder picker. Saves stay in this browser, no account. */
 export function SaveMenu({ slug, onMessage }: { slug: string; onMessage: (m: string) => void }) {
   const L = useLibrary();
   const [open, setOpen] = useState(false);
@@ -25,8 +25,7 @@ export function SaveMenu({ slug, onMessage }: { slug: string; onMessage: (m: str
   }, [open]);
 
   const click = () => {
-    if (!L.signedIn) { onMessage("Sign in to save. Copying never needs an account."); return; }
-    if (!saved) { L.save(slug, null); onMessage("Saved to your library"); }
+    if (!saved) { L.save(slug, null); onMessage("Saved on this computer"); }
     setOpen((o) => !o);
   };
   const pick = (folder: string | null, label: string) => { L.move(slug, folder); onMessage(`Moved to ${label}`); setOpen(false); };
